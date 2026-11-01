@@ -42,7 +42,7 @@ class DemographicParityResult:
     privileged_rate: float | None
     unprivileged_rate: float | None
     threshold: float
-    message: str
+    message: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return dataclasses.asdict(self)

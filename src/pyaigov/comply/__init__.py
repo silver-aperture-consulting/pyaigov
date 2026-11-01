@@ -2,7 +2,11 @@
 
 Provides tools for assessing AI system compliance against established
 governance frameworks: NIST AI RMF 1.0, EU AI Act, and ISO/IEC 42001:2023.
+Also provides ModelCard, DataSheet, and AuditTrail for documentation and
+immutable audit logging.
 """
+from pyaigov.comply.audit_trail import AuditEntry, AuditTrail
+from pyaigov.comply.data_sheet import DataSheet
 from pyaigov.comply.eu_ai_act import (
     EuAiAct,
     EuAiActResult,
@@ -15,6 +19,7 @@ from pyaigov.comply.iso_42001 import (
     Iso42001Control,
     Iso42001Result,
 )
+from pyaigov.comply.model_card import ModelCard
 from pyaigov.comply.nist_ai_rmf import (
     ControlAssessment,
     NIST_CONTROLS,
@@ -25,6 +30,13 @@ from pyaigov.comply.nist_ai_rmf import (
 )
 
 __all__ = [
+    # Audit Trail
+    "AuditEntry",
+    "AuditTrail",
+    # Data Sheet
+    "DataSheet",
+    # Model Card
+    "ModelCard",
     # EU AI Act
     "EuAiAct",
     "EuAiActResult",
