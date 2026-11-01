@@ -3,6 +3,7 @@
 Combines multiple fairness result objects into a single Markdown report
 with a pass/fail summary table.
 """
+
 from __future__ import annotations
 
 from typing import Any, Protocol, runtime_checkable
@@ -29,7 +30,7 @@ class FairnessReport:
         self._results = results
 
     @classmethod
-    def from_results(cls, *results: HasToMarkdown) -> "FairnessReport":
+    def from_results(cls, *results: HasToMarkdown) -> FairnessReport:
         """Build a report from one or more fairness result objects."""
         return cls(list(results))
 

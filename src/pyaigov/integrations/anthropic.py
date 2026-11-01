@@ -6,6 +6,7 @@ Install with::
 
     pip install pyaigov[anthropic]
 """
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -19,13 +20,10 @@ def _require_anthropic() -> None:
     """Raise ``IntegrationError`` if ``anthropic`` is not installed."""
     try:
         import anthropic as _anthropic  # noqa: F401
-    except (ImportError, ModuleNotFoundError):
+    except (ImportError, ModuleNotFoundError) as exc:
         from pyaigov.exceptions import IntegrationError
 
-        raise IntegrationError(
-            "anthropic is not installed. "
-            "Install with: pip install pyaigov[anthropic]"
-        )
+        raise IntegrationError("anthropic is not installed. Install with: pip install pyaigov[anthropic]") from exc
 
 
 class _GovernedMessages:
@@ -55,21 +53,15 @@ class _GovernedMessages:
                 content = msg.get("content", "") or ""
                 # content can be a string or list of blocks
                 if isinstance(content, list):
-                    text_parts = [
-                        block.get("text", "") for block in content if isinstance(block, dict)
-                    ]
+                    text_parts = [block.get("text", "") for block in content if isinstance(block, dict)]
                     content = " ".join(text_parts)
                 if content:
                     inj = guard.check(content)
                     if inj.blocked or inj.flagged:
-                        raise ValueError(
-                            f"Message blocked by guardrails: injection score={inj.score:.2f}"
-                        )
+                        raise ValueError(f"Message blocked by guardrails: injection score={inj.score:.2f}")
                     result = self._guardrails.check_input(content)
                     if not result.passed:
-                        raise ValueError(
-                            f"Message blocked by guardrails (blocked_by={result.blocked_by!r})"
-                        )
+                        raise ValueError(f"Message blocked by guardrails (blocked_by={result.blocked_by!r})")
 
         # --- Actual API call ---
         response = self._messages_api.create(**kwargs)

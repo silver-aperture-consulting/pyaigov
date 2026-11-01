@@ -2,6 +2,7 @@
 
 Install with: pip install pyaigov[llm]
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -10,7 +11,6 @@ from dataclasses import dataclass
 from typing import Any
 
 from pyaigov.exceptions import IntegrationError
-from pyaigov.types import GovernanceResult
 
 # Module-level sentinel so tests can patch it cleanly.
 litellm_completion: Any = None
@@ -22,14 +22,11 @@ def _ensure_litellm() -> None:
     if litellm_completion is not None:
         return
     try:
-        import litellm  # type: ignore[import]
+        import litellm
 
         litellm_completion = litellm.completion
-    except ImportError:
-        raise IntegrationError(
-            "litellm is required for LlmJudge. "
-            "Install with: pip install pyaigov[llm]"
-        )
+    except ImportError as exc:
+        raise IntegrationError("litellm is required for LlmJudge. Install with: pip install pyaigov[llm]") from exc
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,14 +90,10 @@ class LlmJudge:
         answer: str,
         reference: str | None,
     ) -> str:
-        rubric_text = "\n".join(
-            f"- {k}: {v}" for k, v in self.rubric.items()
-        )
-        ref_section = (
-            f"\nReference answer:\n{reference}" if reference else ""
-        )
+        rubric_text = "\n".join(f"- {k}: {v}" for k, v in self.rubric.items())
+        ref_section = f"\nReference answer:\n{reference}" if reference else ""
         criteria_keys = list(self.rubric.keys())
-        example = {k: 4 for k in criteria_keys}
+        example: dict[str, object] = {k: 4 for k in criteria_keys}
         example["reasoning"] = "Explanation of scores."
         return (
             f"You are an expert evaluator. Score the following answer "
@@ -155,11 +148,7 @@ class LlmJudge:
 
         # Normalise from 1-5 to 0-1
         criteria_scores = {k: (v - 1) / 4 for k, v in raw_scores.items()}
-        avg_score = (
-            sum(criteria_scores.values()) / len(criteria_scores)
-            if criteria_scores
-            else 0.0
-        )
+        avg_score = sum(criteria_scores.values()) / len(criteria_scores) if criteria_scores else 0.0
         reasoning = data.get("reasoning", "")
 
         return JudgeResult(

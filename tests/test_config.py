@@ -1,4 +1,5 @@
 """Tests for pyaigov configuration."""
+
 import pytest
 
 from pyaigov.config import GovernanceConfig

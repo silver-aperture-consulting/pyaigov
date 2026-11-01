@@ -3,9 +3,9 @@
 Provides a structured, machine-readable and human-readable representation
 of a model's purpose, performance, limitations, and fairness characteristics.
 """
+
 from __future__ import annotations
 
-import dataclasses
 from dataclasses import dataclass, field
 from typing import Any
 

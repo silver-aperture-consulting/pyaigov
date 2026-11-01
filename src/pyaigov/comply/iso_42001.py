@@ -11,12 +11,12 @@ ISO/IEC 42001:2023 — Information technology — Artificial intelligence —
 Management system.
 https://www.iso.org/standard/81230.html
 """
+
 from __future__ import annotations
 
 import dataclasses
 from dataclasses import dataclass
 from typing import Any
-
 
 # ---------------------------------------------------------------------------
 # Dataclasses
@@ -151,7 +151,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "Establish, implement, maintain, and continually improve the AI "
             "management system in accordance with the requirements of this document.",
         ),
-
         # ================================================================
         # Clause 5 — Leadership
         # ================================================================
@@ -178,7 +177,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "for relevant roles in the AI management system are assigned, "
             "communicated, and understood within the organization.",
         ),
-
         # ================================================================
         # Clause 6 — Planning
         # ================================================================
@@ -210,7 +208,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "shall be consistent with the AI policy, measurable, monitored, "
             "communicated, and updated as appropriate.",
         ),
-
         # ================================================================
         # Clause 7 — Support
         # ================================================================
@@ -249,7 +246,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "determined by the organization as necessary; control creation, "
             "update, and availability of documented information.",
         ),
-
         # ================================================================
         # Clause 8 — Operation
         # ================================================================
@@ -269,8 +265,7 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
         _c(
             "8.3",
             "AI Risk Treatment (Operational)",
-            "Implement the AI risk treatment plan; retain results of risk treatment "
-            "as documented information.",
+            "Implement the AI risk treatment plan; retain results of risk treatment as documented information.",
         ),
         _c(
             "8.4",
@@ -279,7 +274,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "potential impacts on individuals, groups, and society, including "
             "bias, fairness, and fundamental rights considerations.",
         ),
-
         # ================================================================
         # Clause 9 — Performance Evaluation
         # ================================================================
@@ -304,7 +298,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "intervals to ensure its continuing suitability, adequacy, "
             "effectiveness, and alignment with the strategic direction.",
         ),
-
         # ================================================================
         # Clause 10 — Improvement
         # ================================================================
@@ -322,7 +315,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "of the AI management system through use of AI policy, objectives, "
             "audit results, data analysis, and management reviews.",
         ),
-
         # ================================================================
         # Annex A — Reference Controls
         # A.2 — Policies related to AI
@@ -340,7 +332,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "Establish and implement specific policies covering key AI risk areas "
             "such as data governance, fairness, transparency, and accountability.",
         ),
-
         # ================================================================
         # A.3 — Internal organization
         # ================================================================
@@ -357,7 +348,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "Establish processes for reporting on AI management system performance "
             "to top management and other relevant stakeholders.",
         ),
-
         # ================================================================
         # A.4 — Resources for AI systems
         # ================================================================
@@ -380,7 +370,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "Apply due diligence and risk assessment when acquiring AI systems, "
             "components, or services from third parties.",
         ),
-
         # ================================================================
         # A.5 — AI system impact assessment
         # ================================================================
@@ -397,7 +386,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "Address and document findings from impact assessments; implement "
             "mitigations and monitor their effectiveness.",
         ),
-
         # ================================================================
         # A.6 — AI system data
         # ================================================================
@@ -414,7 +402,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "Establish processes for responsible data acquisition and collection, "
             "including appropriate consent mechanisms and legal basis for processing.",
         ),
-
         # ================================================================
         # A.7 — Information for interested parties
         # ================================================================
@@ -439,7 +426,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "parties, including capabilities, limitations, risks, and how "
             "to seek redress.",
         ),
-
         # ================================================================
         # A.8 — Use of AI systems
         # ================================================================
@@ -461,7 +447,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "Control access to AI systems and related resources to authorised "
             "persons only, with appropriate authentication and authorisation.",
         ),
-
         # ================================================================
         # A.9 — Additional controls for high impact AI systems
         # ================================================================
@@ -479,7 +464,6 @@ ISO_42001_CONTROLS: dict[str, Iso42001Control] = dict(
             "for high-impact AI systems, including clear escalation paths and "
             "stakeholder notification procedures.",
         ),
-
         # ================================================================
         # A.10 — Third-party and supply chain considerations
         # ================================================================

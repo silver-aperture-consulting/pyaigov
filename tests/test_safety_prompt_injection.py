@@ -1,11 +1,9 @@
 """Tests for the prompt injection detector (Task 3)."""
-from __future__ import annotations
 
-import pytest
+from __future__ import annotations
 
 from pyaigov.safety import (
     InjectionCategory,
-    InjectionResult,
     PatternMatch,
     PromptGuard,
 )

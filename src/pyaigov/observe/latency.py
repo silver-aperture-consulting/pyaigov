@@ -2,6 +2,7 @@
 
 Uses ``numpy.percentile`` for p50/p95/p99 calculations.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -78,10 +79,7 @@ class LatencyMonitor:
         -------
         LatencyStats
         """
-        if endpoint is not None:
-            data = self._durations.get(endpoint, [])
-        else:
-            data = self._all
+        data = self._durations.get(endpoint, []) if endpoint is not None else self._all
 
         if not data:
             return LatencyStats(mean_ms=0.0, p50_ms=0.0, p95_ms=0.0, p99_ms=0.0, count=0)

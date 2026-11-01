@@ -3,6 +3,7 @@
 All public result types are frozen dataclasses that implement
 `to_dict() -> dict` and `to_markdown() -> str`.
 """
+
 from __future__ import annotations
 
 import dataclasses

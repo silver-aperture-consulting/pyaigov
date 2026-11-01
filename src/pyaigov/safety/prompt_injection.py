@@ -15,6 +15,7 @@ Critical design note: all patterns use ``\\b`` word boundaries and require
 enough surrounding context so that benign sentences like
 "Please follow the assembly instructions on page 3" do NOT trigger.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -220,9 +221,7 @@ class InjectionResult:
             lines.append("| --- | --- | --- | --- | --- |")
             for i, m in enumerate(self.matches, 1):
                 snippet = m.matched_text[:60].replace("|", "\\|")
-                lines.append(
-                    f"| {i} | {m.category} | {m.pattern_name} | `{snippet}` | {m.weight} |"
-                )
+                lines.append(f"| {i} | {m.category} | {m.pattern_name} | `{snippet}` | {m.weight} |")
         return "\n".join(lines)
 
 

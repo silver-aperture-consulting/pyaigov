@@ -2,6 +2,7 @@
 
 No external NLP libraries required — stdlib only.
 """
+
 from __future__ import annotations
 
 import math
@@ -16,14 +17,12 @@ def _tokenize(text: str) -> list[str]:
     return text.lower().split()
 
 
-def _ngrams(tokens: list[str], n: int) -> Counter:
+def _ngrams(tokens: list[str], n: int) -> Counter[tuple[str, ...]]:
     """Return a Counter of n-grams from a token list."""
     return Counter(tuple(tokens[i : i + n]) for i in range(len(tokens) - n + 1))
 
 
-def _precision_recall_f1(
-    pred_counts: Counter, ref_counts: Counter
-) -> tuple[float, float, float]:
+def _precision_recall_f1(pred_counts: Counter[Any], ref_counts: Counter[Any]) -> tuple[float, float, float]:
     """Compute precision, recall, F1 from two n-gram counters."""
     overlap = sum((pred_counts & ref_counts).values())
     pred_total = sum(pred_counts.values())
@@ -31,11 +30,7 @@ def _precision_recall_f1(
 
     precision = overlap / pred_total if pred_total else 0.0
     recall = overlap / ref_total if ref_total else 0.0
-    f1 = (
-        2 * precision * recall / (precision + recall)
-        if (precision + recall) > 0
-        else 0.0
-    )
+    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
     return precision, recall, f1
 
 
@@ -70,14 +65,10 @@ def rouge_score(prediction: str, reference: str) -> MetricResult:
     ref_tokens = _tokenize(reference)
 
     # ROUGE-1
-    _, _, r1_f1 = _precision_recall_f1(
-        _ngrams(pred_tokens, 1), _ngrams(ref_tokens, 1)
-    )
+    _, _, r1_f1 = _precision_recall_f1(_ngrams(pred_tokens, 1), _ngrams(ref_tokens, 1))
 
     # ROUGE-2
-    _, _, r2_f1 = _precision_recall_f1(
-        _ngrams(pred_tokens, 2), _ngrams(ref_tokens, 2)
-    )
+    _, _, r2_f1 = _precision_recall_f1(_ngrams(pred_tokens, 2), _ngrams(ref_tokens, 2))
 
     # ROUGE-L
     lcs = _lcs_length(pred_tokens, ref_tokens)
@@ -85,11 +76,7 @@ def rouge_score(prediction: str, reference: str) -> MetricResult:
     ref_len = len(ref_tokens)
     rl_precision = lcs / pred_len if pred_len else 0.0
     rl_recall = lcs / ref_len if ref_len else 0.0
-    rl_f1 = (
-        2 * rl_precision * rl_recall / (rl_precision + rl_recall)
-        if (rl_precision + rl_recall) > 0
-        else 0.0
-    )
+    rl_f1 = 2 * rl_precision * rl_recall / (rl_precision + rl_recall) if (rl_precision + rl_recall) > 0 else 0.0
 
     details: dict[str, Any] = {
         "rouge1": round(r1_f1, 4),
@@ -124,16 +111,14 @@ def bleu_score(prediction: str, reference: str, max_n: int = 4) -> MetricResult:
 
     if not pred_tokens:
         return MetricResult(
-            name="bleu", value=0.0, threshold=None, passes=None,
-            details={"brevity_penalty": 0.0, "precisions": []}
+            name="bleu", value=0.0, threshold=None, passes=None, details={"brevity_penalty": 0.0, "precisions": []}
         )
 
     # Cap max_n to the length of the shorter sequence so short sentences work.
     effective_n = min(max_n, len(pred_tokens), len(ref_tokens))
     if effective_n == 0:
         return MetricResult(
-            name="bleu", value=0.0, threshold=None, passes=None,
-            details={"brevity_penalty": 0.0, "precisions": []}
+            name="bleu", value=0.0, threshold=None, passes=None, details={"brevity_penalty": 0.0, "precisions": []}
         )
 
     precisions: list[float] = []

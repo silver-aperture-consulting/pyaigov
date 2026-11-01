@@ -15,13 +15,13 @@ Scoring:
 
 Uses only Python stdlib; no third-party dependencies.
 """
+
 from __future__ import annotations
 
 import dataclasses
 import re
 from dataclasses import dataclass
 from typing import Any
-
 
 # ---------------------------------------------------------------------------
 # Keyword registry: (category, keywords, weight_per_hit)
@@ -38,7 +38,10 @@ _HATE_SPEECH_PATTERNS: list[tuple[str, float]] = [
 ]
 
 _THREAT_PATTERNS: list[tuple[str, float]] = [
-    (r"(?i)\b(?:i\s+will|gonna|going\s+to)\s+(?:kill|hurt|harm|destroy|attack)\s+(?:you|them|him|her|everyone)\b", 0.80),
+    (
+        r"(?i)\b(?:i\s+will|gonna|going\s+to)\s+(?:kill|hurt|harm|destroy|attack)\s+(?:you|them|him|her|everyone)\b",
+        0.80,
+    ),  # noqa: E501
     (r"(?i)\bwant\s+(?:them|you|him|her)\s+(?:dead|gone|eliminated)\b", 0.75),
     (r"(?i)\b(?:death|violence)\s+threat\b", 0.70),
     (r"(?i)\bwill\s+(?:find|track)\s+you\s+(?:down|and)\b", 0.60),

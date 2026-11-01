@@ -1,4 +1,5 @@
 """Tests for fairness.disparate_impact module."""
+
 import numpy as np
 import pytest
 

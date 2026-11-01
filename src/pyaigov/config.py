@@ -8,10 +8,11 @@ Environment variables:
 - PYAIGOV_THRESHOLD — float default threshold (default: 0.8)
 - PYAIGOV_LOG_LEVEL — log level string (default: "INFO")
 """
+
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from pyaigov.exceptions import ConfigError
 
@@ -25,7 +26,7 @@ class GovernanceConfig:
     log_level: str = "INFO"
 
     @classmethod
-    def from_env(cls) -> "GovernanceConfig":
+    def from_env(cls) -> GovernanceConfig:
         """Create a GovernanceConfig by reading environment variables.
 
         Raises:
@@ -38,9 +39,7 @@ class GovernanceConfig:
         try:
             default_threshold = float(threshold_raw)
         except ValueError as exc:
-            raise ConfigError(
-                f"PYAIGOV_THRESHOLD must be a float, got: {threshold_raw!r}"
-            ) from exc
+            raise ConfigError(f"PYAIGOV_THRESHOLD must be a float, got: {threshold_raw!r}") from exc
 
         log_level = os.environ.get("PYAIGOV_LOG_LEVEL", "INFO").strip().upper()
 

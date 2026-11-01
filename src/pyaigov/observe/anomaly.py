@@ -6,6 +6,7 @@ Supported methods:
   - ``iqr``     Flags if value is outside [Q1 - 1.5*IQR, Q3 + 1.5*IQR].
                 The threshold parameter is ignored for this method.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -62,9 +63,7 @@ class AnomalyDetector:
 
     def __init__(self, method: str = "zscore", threshold: float = 3.0) -> None:
         if method not in _SUPPORTED_METHODS:
-            raise ValueError(
-                f"Unknown anomaly method {method!r}. Supported: {sorted(_SUPPORTED_METHODS)}."
-            )
+            raise ValueError(f"Unknown anomaly method {method!r}. Supported: {sorted(_SUPPORTED_METHODS)}.")
         self._method = method
         self._threshold = threshold
 

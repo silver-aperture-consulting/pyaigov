@@ -1,9 +1,11 @@
 """Tests for LlmJudge (mocked)."""
+
 import sys
+
 import pytest
 
-from pyaigov.exceptions import IntegrationError
 from pyaigov.eval.llm_judge import LlmJudge
+from pyaigov.exceptions import IntegrationError
 
 
 def test_llm_judge_without_litellm(monkeypatch):
@@ -16,7 +18,11 @@ def test_llm_judge_without_litellm(monkeypatch):
 def test_llm_judge_evaluate(mocker):
     mock_completion = mocker.patch("pyaigov.eval.llm_judge.litellm_completion")
     mock_completion.return_value.choices = [
-        mocker.Mock(message=mocker.Mock(content='{"relevance": 5, "accuracy": 4, "completeness": 4, "coherence": 5, "reasoning": "Good answer"}'))
+        mocker.Mock(
+            message=mocker.Mock(
+                content='{"relevance": 5, "accuracy": 4, "completeness": 4, "coherence": 5, "reasoning": "Good answer"}'
+            )
+        )
     ]
     judge = LlmJudge.__new__(LlmJudge)
     judge.model = "gpt-4o-mini"
@@ -29,7 +35,11 @@ def test_llm_judge_evaluate(mocker):
 def test_judge_result_to_dict(mocker):
     mock_completion = mocker.patch("pyaigov.eval.llm_judge.litellm_completion")
     mock_completion.return_value.choices = [
-        mocker.Mock(message=mocker.Mock(content='{"relevance": 5, "accuracy": 5, "completeness": 5, "coherence": 5, "reasoning": "Perfect"}'))
+        mocker.Mock(
+            message=mocker.Mock(
+                content='{"relevance": 5, "accuracy": 5, "completeness": 5, "coherence": 5, "reasoning": "Perfect"}'
+            )
+        )
     ]
     judge = LlmJudge.__new__(LlmJudge)
     judge.model = "gpt-4o-mini"
@@ -44,7 +54,11 @@ def test_judge_result_to_dict(mocker):
 def test_judge_result_to_markdown(mocker):
     mock_completion = mocker.patch("pyaigov.eval.llm_judge.litellm_completion")
     mock_completion.return_value.choices = [
-        mocker.Mock(message=mocker.Mock(content='{"relevance": 4, "accuracy": 4, "completeness": 4, "coherence": 4, "reasoning": "OK"}'))
+        mocker.Mock(
+            message=mocker.Mock(
+                content='{"relevance": 4, "accuracy": 4, "completeness": 4, "coherence": 4, "reasoning": "OK"}'
+            )
+        )
     ]
     judge = LlmJudge.__new__(LlmJudge)
     judge.model = "gpt-4o-mini"

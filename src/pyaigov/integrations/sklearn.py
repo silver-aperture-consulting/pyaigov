@@ -6,6 +6,7 @@ Install with::
 
     pip install pyaigov[sklearn]
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -16,16 +17,13 @@ import numpy as np
 def _require_sklearn() -> Any:
     """Return ``sklearn`` or raise ``IntegrationError``."""
     try:
-        import sklearn  # type: ignore[import]
+        import sklearn
 
         return sklearn
-    except (ImportError, ModuleNotFoundError):
+    except (ImportError, ModuleNotFoundError) as exc:
         from pyaigov.exceptions import IntegrationError
 
-        raise IntegrationError(
-            "scikit-learn is not installed. "
-            "Install with: pip install pyaigov[sklearn]"
-        )
+        raise IntegrationError("scikit-learn is not installed. Install with: pip install pyaigov[sklearn]") from exc
 
 
 def fairness_audit(
@@ -65,7 +63,7 @@ def fairness_audit(
         If ``scikit-learn`` is not installed.
     """
     _require_sklearn()
-    from sklearn.metrics import accuracy_score  # type: ignore[import]
+    from sklearn.metrics import accuracy_score
 
     y_pred = np.asarray(classifier.predict(X))
     y_true_arr = np.asarray(y_true)

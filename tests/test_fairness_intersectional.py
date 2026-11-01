@@ -1,6 +1,6 @@
 """Tests for fairness.intersectional module."""
+
 import numpy as np
-import pytest
 
 from pyaigov.fairness.intersectional import intersectional_audit
 
@@ -51,3 +51,18 @@ def test_intersectional_flags_worst_performers():
     }
     result = intersectional_audit(y_true, y_pred, features)
     assert len(result.flags) > 0
+
+
+def test_intersectional_to_markdown():
+    y_true = np.ones(8)
+    y_pred = np.array([1, 1, 1, 1, 0, 0, 0, 0])
+    features = {
+        "gender": np.array(["M", "M", "M", "M", "F", "F", "F", "F"]),
+        "race": np.array(["W", "B", "W", "B", "W", "B", "W", "B"]),
+    }
+    result = intersectional_audit(y_true, y_pred, features)
+    md = result.to_markdown()
+    assert "Intersectional Audit" in md
+    assert "Worst Group" in md
+    assert "Group Results" in md
+    assert "Flags" in md

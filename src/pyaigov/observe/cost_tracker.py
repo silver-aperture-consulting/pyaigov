@@ -3,10 +3,11 @@
 Built-in pricing table covers common models.  Unknown models return cost=0.0
 (no error raised).  Review Focus #5: zero completion tokens must not error.
 """
+
 from __future__ import annotations
 
 import dataclasses
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
@@ -15,26 +16,26 @@ from typing import Any
 # ---------------------------------------------------------------------------
 _DEFAULT_PRICING: dict[str, tuple[float, float]] = {
     # OpenAI
-    "gpt-4o":                    (0.0025,  0.010),
-    "gpt-4o-mini":               (0.00015, 0.0006),
-    "gpt-4-turbo":               (0.010,   0.030),
-    "gpt-4":                     (0.030,   0.060),
-    "gpt-3.5-turbo":             (0.0005,  0.0015),
+    "gpt-4o": (0.0025, 0.010),
+    "gpt-4o-mini": (0.00015, 0.0006),
+    "gpt-4-turbo": (0.010, 0.030),
+    "gpt-4": (0.030, 0.060),
+    "gpt-3.5-turbo": (0.0005, 0.0015),
     # Anthropic
-    "claude-3-5-sonnet-20241022": (0.003,  0.015),
-    "claude-3-5-sonnet-20240620": (0.003,  0.015),
-    "claude-3-5-haiku-20241022":  (0.0008, 0.004),
-    "claude-3-opus-20240229":     (0.015,  0.075),
-    "claude-3-haiku-20240307":    (0.00025, 0.00125),
-    "claude-3-sonnet-20240229":   (0.003,  0.015),
+    "claude-3-5-sonnet-20241022": (0.003, 0.015),
+    "claude-3-5-sonnet-20240620": (0.003, 0.015),
+    "claude-3-5-haiku-20241022": (0.0008, 0.004),
+    "claude-3-opus-20240229": (0.015, 0.075),
+    "claude-3-haiku-20240307": (0.00025, 0.00125),
+    "claude-3-sonnet-20240229": (0.003, 0.015),
     # Google
-    "gemini-1.5-pro":            (0.00125, 0.005),
-    "gemini-1.5-flash":          (0.000075, 0.0003),
-    "gemini-1.0-pro":            (0.0005,  0.0015),
+    "gemini-1.5-pro": (0.00125, 0.005),
+    "gemini-1.5-flash": (0.000075, 0.0003),
+    "gemini-1.0-pro": (0.0005, 0.0015),
     # Meta / open models
-    "llama-3-70b":               (0.00059, 0.00079),
-    "llama-3-8b":                (0.00020, 0.00020),
-    "mixtral-8x7b":              (0.00027, 0.00027),
+    "llama-3-70b": (0.00059, 0.00079),
+    "llama-3-8b": (0.00020, 0.00020),
+    "mixtral-8x7b": (0.00027, 0.00027),
 }
 
 # Provider look-up derived from the same table keys
@@ -53,6 +54,7 @@ for _k in _DEFAULT_PRICING:
 # ---------------------------------------------------------------------------
 # Result dataclasses
 # ---------------------------------------------------------------------------
+
 
 @dataclass(frozen=True, slots=True)
 class CostEntry:
@@ -123,6 +125,7 @@ class CostSummary:
 # ---------------------------------------------------------------------------
 # Tracker
 # ---------------------------------------------------------------------------
+
 
 class CostTracker:
     """Tracks LLM token usage and accumulates costs.

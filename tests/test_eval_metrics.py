@@ -1,7 +1,6 @@
 """Tests for text metrics: rouge, bleu, f1, compute_metrics."""
-import pytest
 
-from pyaigov.eval.metrics import rouge_score, bleu_score, f1_score, compute_metrics
+from pyaigov.eval.metrics import bleu_score, compute_metrics, f1_score, rouge_score
 
 
 def test_rouge_perfect_match():

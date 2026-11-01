@@ -1,9 +1,8 @@
 """Tests for EvalSuite and EvalReport."""
+
 import json
-import pytest
 
 from pyaigov.eval.benchmark import EvalSuite
-from pyaigov.eval.report import EvalReport
 
 
 def test_eval_suite_run():

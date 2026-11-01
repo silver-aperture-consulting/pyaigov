@@ -3,6 +3,7 @@
 Measures whether selection rates are equal across groups (y_pred only).
 Includes the explicit four-fifths (80%) rule flag.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -90,10 +91,7 @@ def disparate_impact(
     max_rate = max(rates)
     min_rate = min(rates)
 
-    if max_rate == 0.0:
-        ratio = 1.0
-    else:
-        ratio = min_rate / max_rate
+    ratio = 1.0 if max_rate == 0.0 else min_rate / max_rate
 
     four_fifths_rule = ratio >= 0.8
     passes = four_fifths_rule

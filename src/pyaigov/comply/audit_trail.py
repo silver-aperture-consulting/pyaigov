@@ -3,6 +3,7 @@
 Provides a tamper-evident, append-only log of AI model actions with
 cryptographic chaining via SHA-256.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -116,7 +117,7 @@ class AuditTrail:
 
     def __init__(self, storage: str) -> None:
         if storage.startswith("sqlite:///"):
-            db_path = storage[len("sqlite:///"):]
+            db_path = storage[len("sqlite:///") :]
         else:
             raise ValueError(f"Unsupported storage URI: {storage!r}. Use 'sqlite:///path/to/db'.")
         self._db_path = db_path
@@ -133,9 +134,7 @@ class AuditTrail:
             conn.commit()
 
     def _get_last_chain_hash(self, conn: sqlite3.Connection) -> str:
-        row = conn.execute(
-            "SELECT chain_hash FROM audit_entries ORDER BY rowid DESC LIMIT 1"
-        ).fetchone()
+        row = conn.execute("SELECT chain_hash FROM audit_entries ORDER BY rowid DESC LIMIT 1").fetchone()
         return row["chain_hash"] if row else _GENESIS_HASH
 
     def log(

@@ -1,7 +1,6 @@
 """Tests for the PII scrubber safety module."""
-import pytest
 
-from pyaigov.safety import PiiCategory, PiiMatch, PiiScrubResult, PiiScrubber
+from pyaigov.safety import PiiCategory, PiiMatch, PiiScrubber
 
 
 def test_scrub_ssn():

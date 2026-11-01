@@ -9,13 +9,12 @@ References
 Regulation (EU) 2024/1689 of the European Parliament and of the Council
 (EU AI Act), OJ L, 2024/1689, 12.7.2024.
 """
+
 from __future__ import annotations
 
-import dataclasses
 from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Any
-
 
 # ---------------------------------------------------------------------------
 # Enumerations

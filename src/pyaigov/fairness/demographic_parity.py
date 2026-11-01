@@ -2,6 +2,7 @@
 
 Measures whether positive prediction rates are equal across groups.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -115,10 +116,7 @@ def demographic_parity(
     max_rate = max(rates)
     min_rate = min(rates)
 
-    if max_rate == 0.0:
-        ratio = 1.0
-    else:
-        ratio = min_rate / max_rate
+    ratio = 1.0 if max_rate == 0.0 else min_rate / max_rate
 
     passes = ratio >= threshold
 

@@ -3,6 +3,7 @@
 Measures whether predicted probabilities match actual positive rates
 per group and bin.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -99,10 +100,7 @@ def calibration(
         for i in range(n_bins):
             lo, hi = bin_edges[i], bin_edges[i + 1]
             # Include right edge in last bin
-            if i == n_bins - 1:
-                in_bin = (yp >= lo) & (yp <= hi)
-            else:
-                in_bin = (yp >= lo) & (yp < hi)
+            in_bin = (yp >= lo) & (yp <= hi) if i == n_bins - 1 else (yp >= lo) & (yp < hi)
 
             bin_label = f"{lo:.1f}-{hi:.1f}"
             if in_bin.any():
@@ -117,10 +115,7 @@ def calibration(
 
     passes = max_error <= tolerance
     status = "PASS" if passes else "FAIL"
-    message = (
-        f"{status}: max calibration error = {max_error:.4f} "
-        f"(tolerance {tolerance})."
-    )
+    message = f"{status}: max calibration error = {max_error:.4f} (tolerance {tolerance})."
 
     return CalibrationResult(
         calibration_by_group=calibration_by_group,

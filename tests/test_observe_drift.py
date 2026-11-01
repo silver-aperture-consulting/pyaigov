@@ -1,8 +1,10 @@
 """Tests for the DriftDetector observability module."""
+
 from __future__ import annotations
 
 import numpy as np
 import pytest
+
 from pyaigov.observe import DriftDetector
 
 

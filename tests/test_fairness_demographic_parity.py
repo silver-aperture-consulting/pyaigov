@@ -1,4 +1,5 @@
 """Tests for fairness.demographic_parity module."""
+
 import numpy as np
 import pytest
 
@@ -36,9 +37,7 @@ def test_single_group():
 
 
 def test_to_dict_structure():
-    result = demographic_parity(
-        np.array([1, 0]), np.array([1, 0]), np.array(["A", "B"])
-    )
+    result = demographic_parity(np.array([1, 0]), np.array([1, 0]), np.array(["A", "B"]))
     d = result.to_dict()
     assert "ratio" in d
     assert "group_rates" in d
@@ -57,9 +56,7 @@ def test_threshold_respected():
 
 
 def test_result_is_frozen():
-    result = demographic_parity(
-        np.array([1, 0]), np.array([1, 0]), np.array(["A", "B"])
-    )
+    result = demographic_parity(np.array([1, 0]), np.array([1, 0]), np.array(["A", "B"]))
     with pytest.raises((AttributeError, TypeError)):
         result.ratio = 99.0  # type: ignore[misc]
 

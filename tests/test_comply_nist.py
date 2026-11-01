@@ -1,17 +1,17 @@
 """Tests for NIST AI RMF compliance assessment — Task 7."""
+
 from __future__ import annotations
 
 import pytest
 
 from pyaigov.comply.nist_ai_rmf import (
-    ControlAssessment,
     NIST_CONTROLS,
+    ControlAssessment,
     NistAiRmf,
     NistAssessmentResult,
     NistControl,
     NistFunction,
 )
-
 
 # ---------------------------------------------------------------------------
 # NistFunction enum

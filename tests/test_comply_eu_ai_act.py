@@ -1,4 +1,5 @@
 """Tests for EU AI Act risk classifier and assessor."""
+
 from __future__ import annotations
 
 import pytest
@@ -9,7 +10,6 @@ from pyaigov.comply import (
     RiskClassification,
     RiskLevel,
 )
-
 
 # ---------------------------------------------------------------------------
 # RiskLevel

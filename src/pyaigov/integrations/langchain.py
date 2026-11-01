@@ -6,6 +6,7 @@ Install with::
 
     pip install pyaigov[langchain]
 """
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -15,19 +16,16 @@ if TYPE_CHECKING:
     from pyaigov.safety.guardrails import GuardrailPipeline
 
 
-def _require_langchain() -> type:
+def _require_langchain() -> type[Any]:
     """Return ``BaseCallbackHandler`` or raise ``IntegrationError``."""
     try:
-        from langchain_core.callbacks.base import BaseCallbackHandler  # type: ignore[import]
+        from langchain_core.callbacks.base import BaseCallbackHandler
 
-        return BaseCallbackHandler
-    except (ImportError, ModuleNotFoundError):
+        return BaseCallbackHandler  # type: ignore[no-any-return]
+    except (ImportError, ModuleNotFoundError) as exc:
         from pyaigov.exceptions import IntegrationError
 
-        raise IntegrationError(
-            "langchain_core is not installed. "
-            "Install with: pip install pyaigov[langchain]"
-        )
+        raise IntegrationError("langchain_core is not installed. Install with: pip install pyaigov[langchain]") from exc
 
 
 class GovernanceCallback:
@@ -52,7 +50,7 @@ class GovernanceCallback:
         feature: str = "langchain",
     ) -> None:
         # Lazy import — raises IntegrationError if langchain_core is missing
-        base_cls = _require_langchain()
+        _require_langchain()
 
         # Dynamically subclass BaseCallbackHandler so this module can be
         # imported even without langchain installed (the error is only raised
@@ -85,15 +83,11 @@ class GovernanceCallback:
             # flagged injections (score >= 0.30) are also caught.
             inj_result = guard.check(prompt)
             if inj_result.blocked or inj_result.flagged:
-                raise ValueError(
-                    f"Prompt blocked by guardrails: injection score={inj_result.score:.2f}"
-                )
+                raise ValueError(f"Prompt blocked by guardrails: injection score={inj_result.score:.2f}")
             # Then run the full pipeline for PII scrubbing and other checks.
             result = self._guardrails.check_input(prompt)
             if not result.passed:
-                raise ValueError(
-                    f"Prompt blocked by guardrails (blocked_by={result.blocked_by!r})"
-                )
+                raise ValueError(f"Prompt blocked by guardrails (blocked_by={result.blocked_by!r})")
 
     def on_llm_end(self, response: Any, **kwargs: Any) -> None:
         """Track token cost when a response is received."""
@@ -101,7 +95,9 @@ class GovernanceCallback:
             return
 
         llm_output = getattr(response, "llm_output", None) or {}
-        usage = llm_output.get("token_usage") if isinstance(llm_output, dict) else getattr(llm_output, "token_usage", None)
+        usage = (
+            llm_output.get("token_usage") if isinstance(llm_output, dict) else getattr(llm_output, "token_usage", None)
+        )
         model_name = (
             llm_output.get("model_name", "") if isinstance(llm_output, dict) else getattr(llm_output, "model_name", "")
         )

@@ -1,5 +1,4 @@
 """Tests for RagEvaluator."""
-import pytest
 
 from pyaigov.eval.rag_eval import RagEvaluator
 
@@ -9,7 +8,7 @@ def test_rag_faithfulness_high():
     result = evaluator.evaluate(
         question="What is Python?",
         answer="Python is a programming language created by Guido van Rossum.",
-        contexts=["Python is a programming language. It was created by Guido van Rossum in 1991."]
+        contexts=["Python is a programming language. It was created by Guido van Rossum in 1991."],
     )
     assert result.faithfulness > 0.5
 
@@ -19,7 +18,7 @@ def test_rag_faithfulness_zero():
     result = evaluator.evaluate(
         question="What is Python?",
         answer="Bananas are yellow and grow in tropical climates.",
-        contexts=["Python is a programming language created by Guido van Rossum."]
+        contexts=["Python is a programming language created by Guido van Rossum."],
     )
     assert result.faithfulness == 0.0
 
@@ -29,7 +28,7 @@ def test_rag_result_fields():
     result = evaluator.evaluate(
         question="What is AI?",
         answer="AI is artificial intelligence.",
-        contexts=["Artificial intelligence is the simulation of human intelligence."]
+        contexts=["Artificial intelligence is the simulation of human intelligence."],
     )
     assert 0.0 <= result.faithfulness <= 1.0
     assert 0.0 <= result.relevance <= 1.0
@@ -41,7 +40,7 @@ def test_rag_result_to_dict():
     result = evaluator.evaluate(
         question="What is AI?",
         answer="AI is artificial intelligence.",
-        contexts=["Artificial intelligence is the simulation of human intelligence."]
+        contexts=["Artificial intelligence is the simulation of human intelligence."],
     )
     d = result.to_dict()
     assert "faithfulness" in d
@@ -52,9 +51,7 @@ def test_rag_result_to_dict():
 def test_rag_result_to_markdown():
     evaluator = RagEvaluator()
     result = evaluator.evaluate(
-        question="What is AI?",
-        answer="AI is artificial intelligence.",
-        contexts=["Artificial intelligence."]
+        question="What is AI?", answer="AI is artificial intelligence.", contexts=["Artificial intelligence."]
     )
     md = result.to_markdown()
     assert "faithfulness" in md.lower()
@@ -65,6 +62,6 @@ def test_rag_perfect_context():
     result = evaluator.evaluate(
         question="What is Python?",
         answer="Python is a programming language.",
-        contexts=["Python is a programming language.", "Python is widely used."]
+        contexts=["Python is a programming language.", "Python is widely used."],
     )
     assert result.faithfulness > 0.0

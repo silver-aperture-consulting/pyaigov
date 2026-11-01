@@ -1,9 +1,9 @@
 """EvalReport — serialisable results for an EvalSuite run."""
+
 from __future__ import annotations
 
-import dataclasses
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from pyaigov.types import MetricResult
@@ -32,10 +32,7 @@ class EvalReport:
         """Return a plain-dict (JSON-serialisable) representation."""
         return {
             "suite_name": self.suite_name,
-            "results": [
-                {k: v.to_dict() for k, v in case.items()}
-                for case in self.results
-            ],
+            "results": [{k: v.to_dict() for k, v in case.items()} for case in self.results],
             "summary": self.summary,
         }
 
@@ -56,30 +53,19 @@ class EvalReport:
 
         rows = [header, sep]
         for i, case in enumerate(self.results):
-            vals = " | ".join(
-                f"{case[m].value:.4f}" if m in case else "N/A"
-                for m in metric_names
-            )
+            vals = " | ".join(f"{case[m].value:.4f}" if m in case else "N/A" for m in metric_names)
             rows.append(f"| {i + 1} | {vals} |")
 
         # Summary row
-        summary_vals = " | ".join(
-            f"{self.summary[m]:.4f}" for m in metric_names
-        )
+        summary_vals = " | ".join(f"{self.summary[m]:.4f}" for m in metric_names)
         rows.append(f"| **avg** | {summary_vals} |")
 
-        return (
-            f"# Eval Report: {self.suite_name}\n\n"
-            + "\n".join(rows)
-        )
+        return f"# Eval Report: {self.suite_name}\n\n" + "\n".join(rows)
 
     def to_html(self) -> str:
         """Return a minimal HTML table."""
         if not self.summary:
-            return (
-                f"<html><body><h1>Eval Report: {self.suite_name}</h1>"
-                "<p>No results.</p></body></html>"
-            )
+            return f"<html><body><h1>Eval Report: {self.suite_name}</h1><p>No results.</p></body></html>"
 
         metric_names = list(self.summary.keys())
 
@@ -88,25 +74,11 @@ class EvalReport:
 
         data_rows = ""
         for i, case in enumerate(self.results):
-            tds = "".join(
-                f"<td>{case[m].value:.4f}</td>" if m in case else "<td>N/A</td>"
-                for m in metric_names
-            )
+            tds = "".join(f"<td>{case[m].value:.4f}</td>" if m in case else "<td>N/A</td>" for m in metric_names)
             data_rows += f"<tr><td>{i + 1}</td>{tds}</tr>"
 
-        summary_tds = "".join(
-            f"<td>{self.summary[m]:.4f}</td>" for m in metric_names
-        )
+        summary_tds = "".join(f"<td>{self.summary[m]:.4f}</td>" for m in metric_names)
         summary_row = f"<tr><td><strong>avg</strong></td>{summary_tds}</tr>"
 
-        table = (
-            "<table border='1'>"
-            f"{header_row}{data_rows}{summary_row}"
-            "</table>"
-        )
-        return (
-            f"<html><body>"
-            f"<h1>Eval Report: {self.suite_name}</h1>"
-            f"{table}"
-            f"</body></html>"
-        )
+        table = f"<table border='1'>{header_row}{data_rows}{summary_row}</table>"
+        return f"<html><body><h1>Eval Report: {self.suite_name}</h1>{table}</body></html>"

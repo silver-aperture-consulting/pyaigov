@@ -1,7 +1,7 @@
 """Tests for the CostTracker observability module."""
+
 from __future__ import annotations
 
-import pytest
 from pyaigov.observe import CostTracker
 
 

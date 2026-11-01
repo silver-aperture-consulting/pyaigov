@@ -1,4 +1,5 @@
 """Tests for fairness.equalized_odds module."""
+
 import numpy as np
 import pytest
 

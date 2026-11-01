@@ -5,6 +5,7 @@ Supported methods:
   - ``ks``   Kolmogorov-Smirnov two-sample test.  Uses ``scipy.stats.ks_2samp``
              when scipy is installed; falls back to a pure-numpy approximation.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -17,7 +18,8 @@ import numpy as np
 # Optional scipy import
 # ---------------------------------------------------------------------------
 try:
-    from scipy.stats import ks_2samp as _scipy_ks_2samp  # type: ignore[import]
+    from scipy.stats import ks_2samp as _scipy_ks_2samp
+
     _HAS_SCIPY = True
 except ImportError:
     _HAS_SCIPY = False
@@ -26,6 +28,7 @@ except ImportError:
 # ---------------------------------------------------------------------------
 # Pure-numpy KS approximation
 # ---------------------------------------------------------------------------
+
 
 def _numpy_ks_2samp(a: np.ndarray, b: np.ndarray) -> tuple[float, float]:
     """Two-sample KS statistic + approximate p-value using a pure-numpy approach.
@@ -64,6 +67,7 @@ def _numpy_ks_2samp(a: np.ndarray, b: np.ndarray) -> tuple[float, float]:
 # PSI implementation
 # ---------------------------------------------------------------------------
 
+
 def _compute_psi(reference: np.ndarray, current: np.ndarray, bins: int = 10) -> float:
     """Population Stability Index.
 
@@ -93,6 +97,7 @@ def _compute_psi(reference: np.ndarray, current: np.ndarray, bins: int = 10) -> 
 # ---------------------------------------------------------------------------
 # Result + Detector
 # ---------------------------------------------------------------------------
+
 
 @dataclass(frozen=True, slots=True)
 class DriftResult:
@@ -177,9 +182,7 @@ class DriftDetector:
             drifted = p_value < self._KS_ALPHA
 
         else:
-            raise ValueError(
-                f"Unknown drift method {method!r}. Supported: 'psi', 'ks'."
-            )
+            raise ValueError(f"Unknown drift method {method!r}. Supported: 'psi', 'ks'.")
 
         return DriftResult(
             statistic=statistic,

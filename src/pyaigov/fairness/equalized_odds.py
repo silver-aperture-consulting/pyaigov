@@ -2,6 +2,7 @@
 
 Measures whether TPR and FPR are equal across groups.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -127,10 +128,7 @@ def equalized_odds(
 
     passes = tpr_ratio >= threshold and fpr_ratio >= threshold
     status = "PASS" if passes else "FAIL"
-    message = (
-        f"{status}: TPR ratio = {tpr_ratio:.4f}, FPR ratio = {fpr_ratio:.4f} "
-        f"(threshold {threshold})."
-    )
+    message = f"{status}: TPR ratio = {tpr_ratio:.4f}, FPR ratio = {fpr_ratio:.4f} (threshold {threshold})."
 
     return EqualizedOddsResult(
         tpr_ratio=tpr_ratio,

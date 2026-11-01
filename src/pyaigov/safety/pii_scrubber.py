@@ -7,6 +7,7 @@ are evaluated before generic digit sequences (e.g. PHONE) and CREDIT_CARD
 before loose numeric runs.  After all matches are collected they are sorted by
 start offset and applied right-to-left so that earlier offsets remain valid.
 """
+
 from __future__ import annotations
 
 import dataclasses

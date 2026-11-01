@@ -12,6 +12,7 @@ Public API
 - intersectional_audit / IntersectionalResult
 - FairnessReport
 """
+
 from pyaigov.fairness.calibration import CalibrationResult, calibration
 from pyaigov.fairness.demographic_parity import (
     DemographicParityResult,

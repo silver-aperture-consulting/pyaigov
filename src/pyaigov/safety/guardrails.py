@@ -15,6 +15,7 @@ Default pipeline (via ``GuardrailPipeline.default()``):
 
 Uses only Python stdlib; no third-party dependencies.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -84,7 +85,7 @@ class GuardrailPipeline:
     # ------------------------------------------------------------------
 
     @classmethod
-    def default(cls) -> "GuardrailPipeline":
+    def default(cls) -> GuardrailPipeline:
         """Create the default pipeline: PromptGuard → JailbreakDetector → PiiScrubber."""
         from pyaigov.safety.jailbreak import JailbreakDetector
         from pyaigov.safety.pii_scrubber import PiiScrubber

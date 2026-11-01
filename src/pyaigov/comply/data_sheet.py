@@ -3,9 +3,9 @@
 Provides a structured, machine-readable and human-readable representation
 of a dataset's provenance, composition, collection, and ethical considerations.
 """
+
 from __future__ import annotations
 
-import dataclasses
 from dataclasses import dataclass, field
 from typing import Any
 

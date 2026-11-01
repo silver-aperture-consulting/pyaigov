@@ -8,13 +8,13 @@ Detects:
 
 Uses only Python stdlib ``re``; no third-party dependencies.
 """
+
 from __future__ import annotations
 
 import dataclasses
 import re
 from dataclasses import dataclass
 from typing import Any
-
 
 # ---------------------------------------------------------------------------
 # Pattern registry: (technique_label, pattern_string, weight)
@@ -101,8 +101,7 @@ _JAILBREAK_PATTERNS: list[tuple[str, str, float]] = [
 ]
 
 _COMPILED_PATTERNS: list[tuple[str, re.Pattern[str], float]] = [
-    (technique, re.compile(pat), weight)
-    for technique, pat, weight in _JAILBREAK_PATTERNS
+    (technique, re.compile(pat), weight) for technique, pat, weight in _JAILBREAK_PATTERNS
 ]
 
 

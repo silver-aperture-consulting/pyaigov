@@ -3,6 +3,7 @@
 Computes demographic parity for every combination of sensitive feature
 values (Cartesian product) and flags worst-performing intersections.
 """
+
 from __future__ import annotations
 
 import dataclasses
@@ -43,10 +44,7 @@ class IntersectionalResult:
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "group_results": {
-                str(k): dataclasses.asdict(v)
-                for k, v in self.group_results.items()
-            },
+            "group_results": {str(k): dataclasses.asdict(v) for k, v in self.group_results.items()},
             "worst_group": list(self.worst_group),
             "flags": [dataclasses.asdict(f) for f in self.flags],
             "feature_names": self.feature_names,
@@ -65,9 +63,7 @@ class IntersectionalResult:
             "| Group | Positive Rate | Passes |",
             "| --- | --- | --- |",
         ]
-        for group, metric in sorted(
-            self.group_results.items(), key=lambda kv: kv[1].value
-        ):
+        for group, metric in sorted(self.group_results.items(), key=lambda kv: kv[1].value):
             passes_str = str(metric.passes) if metric.passes is not None else "N/A"
             lines.append(f"| {group} | {metric.value:.4f} | {passes_str} |")
         if self.flags:
@@ -114,7 +110,7 @@ def intersectional_audit(
     for combo in product(*unique_values):
         # Boolean mask for all samples in this intersection
         mask = np.ones(len(y_pred_arr), dtype=bool)
-        for arr, val in zip(feature_arrays, combo):
+        for arr, val in zip(feature_arrays, combo, strict=False):
             mask &= arr == val
 
         if not mask.any():

@@ -1,8 +1,10 @@
 """Tests for pyaigov shared types."""
-import pytest
+
 from dataclasses import FrozenInstanceError
 
-from pyaigov.types import Severity, Flag, MetricResult
+import pytest
+
+from pyaigov.types import Flag, MetricResult, Severity
 
 
 def test_severity_values():
@@ -65,3 +67,23 @@ def test_metric_result_no_threshold():
     d = result.to_dict()
     assert d["threshold"] is None
     assert d["passes"] is None
+
+
+def test_governance_result_base_to_markdown():
+    """Test GovernanceResult.to_markdown() via a subclass that doesn't override it."""
+    from dataclasses import dataclass
+
+    from pyaigov.types import GovernanceResult
+
+    @dataclass(frozen=True, slots=True)
+    class SimpleResult(GovernanceResult):
+        score: float
+        label: str
+
+    result = SimpleResult(score=0.75, label="test")
+    md = result.to_markdown()
+    assert "| Field | Value |" in md
+    assert "score" in md
+    assert "0.75" in md
+    assert "label" in md
+    assert "test" in md

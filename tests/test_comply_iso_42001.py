@@ -1,4 +1,5 @@
 """Tests for ISO/IEC 42001:2023 compliance assessor."""
+
 from __future__ import annotations
 
 import pytest
@@ -8,7 +9,6 @@ from pyaigov.comply import (
     Iso42001Control,
     Iso42001Result,
 )
-
 
 # ---------------------------------------------------------------------------
 # list_controls

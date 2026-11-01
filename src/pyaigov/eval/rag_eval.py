@@ -1,4 +1,5 @@
 """RAG evaluator — pure-Python token-overlap approach, no ML dependencies."""
+
 from __future__ import annotations
 
 import dataclasses
@@ -98,11 +99,7 @@ class RagEvaluator:
             return 0.0
 
         combined_context = " ".join(contexts)
-        supported = sum(
-            1
-            for s in sentences
-            if _token_overlap(s, combined_context) > self._FAITHFULNESS_THRESHOLD
-        )
+        supported = sum(1 for s in sentences if _token_overlap(s, combined_context) > self._FAITHFULNESS_THRESHOLD)
         return supported / len(sentences)
 
     def _relevance(self, question: str, contexts: list[str]) -> float:

@@ -1,8 +1,8 @@
 """EvalSuite — collect test cases, run metrics, produce EvalReport."""
+
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Any
+from dataclasses import dataclass
 
 from pyaigov.eval.metrics import compute_metrics
 from pyaigov.eval.report import EvalReport
@@ -63,9 +63,7 @@ class EvalSuite:
 
         results: list[dict[str, MetricResult]] = []
         for case in self._cases:
-            case_metrics = compute_metrics(
-                case.actual, case.expected, metrics=all_metrics
-            )
+            case_metrics = compute_metrics(case.actual, case.expected, metrics=all_metrics)
             results.append(case_metrics)
 
         # Aggregate: average each metric across cases
@@ -76,10 +74,6 @@ class EvalSuite:
                 totals[m] += result.value
                 counts[m] += 1
 
-        summary: dict[str, float] = {
-            m: round(totals[m] / counts[m], 4)
-            for m in all_metrics
-            if counts[m] > 0
-        }
+        summary: dict[str, float] = {m: round(totals[m] / counts[m], 4) for m in all_metrics if counts[m] > 0}
 
         return EvalReport(suite_name=self.name, results=results, summary=summary)

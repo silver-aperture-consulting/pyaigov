@@ -1,9 +1,10 @@
 """Tests for AuditTrail and AuditEntry."""
+
 from __future__ import annotations
 
 import pytest
 
-from pyaigov.comply import AuditTrail, AuditEntry
+from pyaigov.comply import AuditEntry, AuditTrail
 
 
 def test_audit_log_and_query(tmp_path):
@@ -32,6 +33,7 @@ def test_audit_verify_integrity(tmp_path):
 def test_audit_tamper_detection(tmp_path):
     """Review Focus #3: detect tampered entries."""
     import sqlite3
+
     db_path = f"{tmp_path}/audit.db"
     trail = AuditTrail(storage=f"sqlite:///{db_path}")
     trail.log(action="a", input_hash="h1", output={"x": 1}, model_version="v1", explanation="", user_id="u1")
@@ -46,6 +48,7 @@ def test_audit_tamper_detection(tmp_path):
 
 def test_audit_query_by_date(tmp_path):
     from datetime import datetime, timedelta
+
     trail = AuditTrail(storage=f"sqlite:///{tmp_path}/audit.db")
     trail.log(action="a", input_hash="h", output={}, model_version="v1", explanation="", user_id="u")
     future = datetime.utcnow() + timedelta(days=1)

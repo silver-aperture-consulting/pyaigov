@@ -1,4 +1,5 @@
 """Tests for pyaigov.integrations.langchain — GovernanceCallback."""
+
 from __future__ import annotations
 
 import importlib
@@ -8,10 +9,10 @@ import pytest
 
 from pyaigov.exceptions import IntegrationError
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _reload_langchain_module():
     """Force a fresh import of the langchain integration module."""
@@ -24,6 +25,7 @@ def _reload_langchain_module():
 # ---------------------------------------------------------------------------
 # Import-error guard
 # ---------------------------------------------------------------------------
+
 
 def test_langchain_import_error(monkeypatch):
     """GovernanceCallback raises IntegrationError when langchain_core is absent."""
@@ -44,6 +46,7 @@ def test_langchain_import_error(monkeypatch):
 # ---------------------------------------------------------------------------
 # Functional tests (langchain_core NOT present in test env — use mocks)
 # ---------------------------------------------------------------------------
+
 
 class _FakeBaseCallbackHandler:
     """Minimal stand-in for langchain_core.callbacks.BaseCallbackHandler."""

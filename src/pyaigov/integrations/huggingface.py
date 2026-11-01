@@ -6,6 +6,7 @@ Install with::
 
     pip install pyaigov[huggingface]
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -14,16 +15,13 @@ from typing import Any
 def _require_transformers() -> Any:
     """Return the ``transformers`` module or raise ``IntegrationError``."""
     try:
-        import transformers  # type: ignore[import]
+        import transformers
 
         return transformers
-    except (ImportError, ModuleNotFoundError):
+    except (ImportError, ModuleNotFoundError) as exc:
         from pyaigov.exceptions import IntegrationError
 
-        raise IntegrationError(
-            "transformers is not installed. "
-            "Install with: pip install pyaigov[huggingface]"
-        )
+        raise IntegrationError("transformers is not installed. Install with: pip install pyaigov[huggingface]") from exc
 
 
 def evaluate_model(
@@ -66,7 +64,7 @@ def evaluate_model(
         If ``transformers`` is not installed.
     """
     _require_transformers()
-    import torch  # type: ignore[import]
+    import torch
 
     results: list[dict[str, Any]] = []
 
