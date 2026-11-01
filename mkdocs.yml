@@ -1,0 +1,69 @@
+site_name: pyaigov
+site_description: Production-grade AI governance for Python
+site_author: Silver Aperture
+site_url: https://silver-aperture.github.io/pyaigov/
+repo_url: https://github.com/Silver-Aperture/pyaigov
+repo_name: Silver-Aperture/pyaigov
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Quick Start: quickstart.md
+  - Guides:
+      - Evaluation: evaluation.md
+      - Fairness: fairness.md
+      - Safety: safety.md
+      - Compliance: compliance.md
+      - Observability: observability.md
+      - Integrations: integrations.md
+  - Reference:
+      - Regulatory Mapping: regulatory-mapping.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Silver-Aperture/pyaigov
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/pyaigov/
