@@ -9,10 +9,20 @@ from pyaigov.safety.pii_scrubber import (
     PiiScrubResult,
     PiiScrubber,
 )
+from pyaigov.safety.prompt_injection import (
+    InjectionCategory,
+    InjectionResult,
+    PatternMatch,
+    PromptGuard,
+)
 
 __all__ = [
     "PiiCategory",
     "PiiMatch",
     "PiiScrubResult",
     "PiiScrubber",
+    "InjectionCategory",
+    "InjectionResult",
+    "PatternMatch",
+    "PromptGuard",
 ]
