@@ -59,6 +59,7 @@ nav:
       - Observability: observability.md
       - Integrations: integrations.md
   - Reference:
+      - API Reference: api-reference.md
       - Regulatory Mapping: regulatory-mapping.md
 
 extra:
