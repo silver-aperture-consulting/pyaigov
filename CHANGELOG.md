@@ -55,7 +55,7 @@ Initial release of `pyaigov`.
 - `Iso42001` — ISO/IEC 42001:2023 clause assessment with coverage metrics
 - `ModelCard` — structured model card with metrics, limitations, fairness results; `save()` exports Markdown
 - `DataSheet` — dataset documentation following Gebru et al. format; `save()` exports Markdown
-- `AuditTrail` — immutable, append-only audit log with HMAC-based tamper detection
+- `AuditTrail` — immutable, append-only audit log with SHA-256 hash chain-based tamper detection
 
 #### Observability (`pyaigov.observe`)
 

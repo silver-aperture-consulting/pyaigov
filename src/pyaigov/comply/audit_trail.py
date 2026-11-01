@@ -11,7 +11,7 @@ import json
 import sqlite3
 import uuid
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 
 # Genesis hash used as the previous_chain_hash for the very first entry.
@@ -155,7 +155,7 @@ class AuditTrail:
             The UUID of the newly created entry.
         """
         entry_id = str(uuid.uuid4())
-        timestamp_str = datetime.utcnow().isoformat()
+        timestamp_str = datetime.now(timezone.utc).isoformat()
 
         entry_data = _entry_data_for_hashing(
             entry_id=entry_id,

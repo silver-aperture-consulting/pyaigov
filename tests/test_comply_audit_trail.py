@@ -47,11 +47,11 @@ def test_audit_tamper_detection(tmp_path):
 
 
 def test_audit_query_by_date(tmp_path):
-    from datetime import datetime, timedelta
+    from datetime import datetime, timedelta, timezone
 
     trail = AuditTrail(storage=f"sqlite:///{tmp_path}/audit.db")
     trail.log(action="a", input_hash="h", output={}, model_version="v1", explanation="", user_id="u")
-    future = datetime.utcnow() + timedelta(days=1)
+    future = datetime.now(timezone.utc) + timedelta(days=1)
     entries = trail.query(start=future)
     assert len(entries) == 0
 
