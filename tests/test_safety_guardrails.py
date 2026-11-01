@@ -86,6 +86,68 @@ def test_check_output_with_pii():
     assert "123-45-6789" not in result.scrubbed_text
 
 
+def test_to_markdown_with_flags():
+    """Cover lines 55-58: markdown rendering when flags are present."""
+    from pyaigov.safety.guardrails import GuardrailResult
+
+    # Construct a result with flags directly to cover the markdown branch
+    result = GuardrailResult(
+        passed=False,
+        blocked_by="TestBlocker",
+        flags=["flag_1", "flag_2"],
+        scrubbed_text="text",
+    )
+    md = result.to_markdown()
+    assert "### Flags" in md
+    assert "flag_1" in md
+    assert "flag_2" in md
+    assert "BLOCKED" in md
+
+
+def test_generic_callable_step_blocking():
+    """Cover lines 142-151: generic callable step that blocks."""
+
+    class CustomBlocker:
+        def __call__(self, text: str) -> CustomBlocker:
+            return self
+
+        blocked = True
+        flags = ["custom_block_flag"]
+
+    pipeline = GuardrailPipeline(steps=[CustomBlocker()])
+    result = pipeline.check_input("anything")
+    assert result.passed is False
+    assert result.blocked_by == "CustomBlocker"
+    assert "custom_block_flag" in result.flags
+
+
+def test_generic_callable_step_non_blocking():
+    """Cover lines 152-153: generic callable step that passes with flags."""
+
+    class PassResult:
+        blocked = False
+        flags = ["info_flag"]
+
+    def custom_checker(text: str) -> PassResult:
+        return PassResult()
+
+    pipeline = GuardrailPipeline(steps=[custom_checker])
+    result = pipeline.check_input("hello")
+    assert result.passed is True
+    assert "info_flag" in result.flags
+
+
+def test_generic_callable_step_no_blocked_attr():
+    """Cover lines 142-153: generic callable returning object without .blocked."""
+
+    def simple_step(text: str) -> str:
+        return text.upper()
+
+    pipeline = GuardrailPipeline(steps=[simple_step])
+    result = pipeline.check_input("hello")
+    assert result.passed is True
+
+
 # ---------------------------------------------------------------------------
 # ToxicityScorer
 # ---------------------------------------------------------------------------
