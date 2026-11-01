@@ -26,7 +26,20 @@ htmlcov/
 # ruff
 .ruff_cache/
 
+# environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
 # editors
 .vscode/
 .idea/
 *.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# superpowers scratch
+.superpowers/
