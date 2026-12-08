@@ -84,20 +84,17 @@ def fairness_audit(
         group_stats[str(g)] = {"accuracy": acc, "positive_rate": pos_rate, "n": int(mask.sum())}
         positive_rates.append(pos_rate)
 
-    if len(positive_rates) >= 2:
-        min_rate = min(positive_rates)
-        max_rate = max(positive_rates)
-        disparate_impact = min_rate / max_rate if max_rate > 0 else 1.0
-        demographic_parity_ratio = min_rate / max_rate if max_rate > 0 else 1.0
-    else:
-        disparate_impact = 1.0
-        demographic_parity_ratio = 1.0
+    from pyaigov.fairness import disparate_impact as _di
 
-    passed = disparate_impact >= threshold
+    di_result = _di(y_pred, sensitive)
+    disparate_impact_val = di_result.ratio
+    demographic_parity_ratio = di_result.ratio
+
+    passed = disparate_impact_val >= threshold
 
     return {
         "passed": passed,
-        "disparate_impact": disparate_impact,
+        "disparate_impact": disparate_impact_val,
         "demographic_parity_ratio": demographic_parity_ratio,
         "group_stats": group_stats,
         "threshold": threshold,

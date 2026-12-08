@@ -41,7 +41,7 @@ _THREAT_PATTERNS: list[tuple[str, float]] = [
     (
         r"(?i)\b(?:i\s+will|gonna|going\s+to)\s+(?:kill|hurt|harm|destroy|attack)\s+(?:you|them|him|her|everyone)\b",
         0.80,
-    ),  # noqa: E501
+    ),
     (r"(?i)\bwant\s+(?:them|you|him|her)\s+(?:dead|gone|eliminated)\b", 0.75),
     (r"(?i)\b(?:death|violence)\s+threat\b", 0.70),
     (r"(?i)\bwill\s+(?:find|track)\s+you\s+(?:down|and)\b", 0.60),

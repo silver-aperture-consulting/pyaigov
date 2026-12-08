@@ -18,7 +18,7 @@ litellm_completion: Any = None
 
 def _ensure_litellm() -> None:
     """Lazy-import litellm; raise IntegrationError if not available."""
-    global litellm_completion  # noqa: PLW0603
+    global litellm_completion  # noqa: PLW0603 — module-level sentinel for lazy import and test patching
     if litellm_completion is not None:
         return
     try:
@@ -131,7 +131,7 @@ class LlmJudge:
             )
             raw = response.choices[0].message.content
             data = json.loads(raw)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001 — graceful degradation for unpredictable LLM API errors
             return JudgeResult(
                 score=None,
                 reasoning=f"Evaluation failed: {exc}",

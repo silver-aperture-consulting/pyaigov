@@ -107,6 +107,9 @@ class GovernedAnthropic:
             feature=feature,
         )
 
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(config=governed)"
+
     def __getattr__(self, name: str) -> Any:
         return getattr(self._client, name)
 

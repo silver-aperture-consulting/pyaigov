@@ -31,6 +31,12 @@ def _require_langchain() -> type[Any]:
 class GovernanceCallback:
     """LangChain callback handler that enforces governance on LLM calls.
 
+    This class implements LangChain's ``BaseCallbackHandler`` interface
+    (``on_llm_start``, ``on_llm_end``) without directly subclassing it.
+    This avoids requiring ``langchain_core`` as a hard dependency — the
+    import is validated at instantiation time, so the module can be
+    imported safely even when LangChain is not installed.
+
     Parameters
     ----------
     guardrails:

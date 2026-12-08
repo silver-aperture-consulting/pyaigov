@@ -69,8 +69,8 @@ Initial release of `pyaigov`.
 - `langchain.GovernanceCallback` — LangChain `BaseCallbackHandler` that enforces guardrails on `on_llm_start` and tracks costs on `on_llm_end`
 - `openai.GovernedOpenAI` — OpenAI client wrapper with PII scrubbing and cost tracking
 - `anthropic.GovernedAnthropic` — Anthropic client wrapper with PII scrubbing and cost tracking
-- `huggingface.GovernedPipeline` — HuggingFace `pipeline` wrapper with guardrails
-- `sklearn.GovernedClassifier` — scikit-learn estimator wrapper with post-fit fairness checks
+- `huggingface.evaluate_model` — HuggingFace model evaluation with guardrails and cost tracking
+- `sklearn.fairness_audit` — scikit-learn classifier fairness audit with disparate impact analysis
 
 #### Documentation & Examples
 

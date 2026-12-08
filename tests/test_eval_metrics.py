@@ -87,3 +87,19 @@ def test_metric_result_has_to_markdown():
     result = rouge_score("the cat", "the cat")
     md = result.to_markdown()
     assert "rouge" in md
+
+
+def test_bleu_empty_input():
+    result = bleu_score("", "reference")
+    assert result.value == 0.0
+
+
+def test_rouge_empty_input():
+    result = rouge_score("", "reference")
+    assert result.details["rouge1"] == 0.0
+    assert result.details["rougeL"] == 0.0
+
+
+def test_f1_empty_input():
+    result = f1_score("", "reference")
+    assert result.value == 0.0

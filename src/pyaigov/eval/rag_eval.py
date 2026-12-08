@@ -8,9 +8,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
-
-def _tokenize(text: str) -> list[str]:
-    return text.lower().split()
+from pyaigov.eval._utils import _tokenize
 
 
 def _token_overlap(a: str, b: str) -> float:

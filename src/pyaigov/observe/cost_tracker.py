@@ -139,6 +139,8 @@ class CostTracker:
         Models absent from the table return cost=0.0 without raising.
     """
 
+    __slots__ = ("_pricing", "_entries")
+
     def __init__(self, pricing: dict[str, tuple[float, float]] | None = None) -> None:
         self._pricing: dict[str, tuple[float, float]] = pricing if pricing is not None else _DEFAULT_PRICING
         self._entries: list[CostEntry] = []

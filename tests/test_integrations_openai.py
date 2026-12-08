@@ -22,7 +22,7 @@ def _purge_openai_integration():
 
 
 def _inject_fake_openai(monkeypatch):
-    fake_openai = MagicMock()
+    fake_openai = MagicMock(spec=["OpenAI"])
     monkeypatch.setitem(sys.modules, "openai", fake_openai)
     _purge_openai_integration()
 

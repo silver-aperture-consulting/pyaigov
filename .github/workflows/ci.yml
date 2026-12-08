@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
 
     steps:
       - name: Checkout code
@@ -26,7 +26,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: pip install -e ".[dev]" ruff mypy
+        run: |
+          pip install -e ".[dev]" ruff mypy
+          pip install pytest pytest-cov pytest-mock pytest-asyncio hypothesis
 
       - name: Ruff lint check
         run: ruff check src/ tests/

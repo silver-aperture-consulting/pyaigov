@@ -14,6 +14,9 @@ from typing import Any
 class DataSheet:
     """A structured data sheet for AI dataset governance and transparency.
 
+    Not frozen: users build data sheets incrementally by setting fields
+    after construction (e.g., ``ds.source = "Kaggle"``).
+
     Attributes
     ----------
     name:

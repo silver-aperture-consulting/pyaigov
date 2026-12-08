@@ -60,6 +60,15 @@ class Dashboard:
         dashboard.print_summary()
     """
 
+    __slots__ = (
+        "_cost_tracker",
+        "_latency_monitor",
+        "_drift_detector",
+        "_anomaly_detector",
+        "_drift_results",
+        "_anomaly_results",
+    )
+
     def __init__(
         self,
         cost_tracker: CostTracker | None = None,
@@ -94,7 +103,10 @@ class Dashboard:
         self._anomaly_results[name] = result
 
     def print_summary(self) -> str:
-        """Print a formatted CLI summary and return it as a string."""
+        """Build a formatted CLI summary and return it as a string.
+
+        The caller is responsible for printing or logging the output.
+        """
         lines: list[str] = []
         sep = "=" * 60
         lines.append(sep)
@@ -146,5 +158,4 @@ class Dashboard:
         lines.append(sep)
 
         output = "\n".join(lines)
-        print(output)
         return output

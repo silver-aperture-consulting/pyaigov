@@ -29,6 +29,8 @@ class EvalSuite:
         report = suite.run(metrics=["rouge", "f1"])
     """
 
+    __slots__ = ("name", "_cases")
+
     def __init__(self, name: str) -> None:
         self.name = name
         self._cases: list[_Case] = []

@@ -9,12 +9,8 @@ import math
 from collections import Counter
 from typing import Any
 
+from pyaigov.eval._utils import _tokenize
 from pyaigov.types import MetricResult
-
-
-def _tokenize(text: str) -> list[str]:
-    """Lowercase, split on whitespace — no external deps."""
-    return text.lower().split()
 
 
 def _ngrams(tokens: list[str], n: int) -> Counter[tuple[str, ...]]:

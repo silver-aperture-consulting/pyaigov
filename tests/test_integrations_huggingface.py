@@ -18,10 +18,10 @@ def _purge_hf_integration() -> None:
 
 
 def _inject_fake_transformers(monkeypatch) -> None:
-    fake_transformers = MagicMock()
+    fake_transformers = MagicMock(spec=["pipeline", "AutoModel", "AutoTokenizer"])
     monkeypatch.setitem(sys.modules, "transformers", fake_transformers)
 
-    fake_torch = MagicMock()
+    fake_torch = MagicMock(spec=["no_grad", "Tensor"])
     # Make torch.no_grad() work as a context manager
     fake_torch.no_grad.return_value.__enter__ = MagicMock(return_value=None)
     fake_torch.no_grad.return_value.__exit__ = MagicMock(return_value=False)

@@ -46,6 +46,8 @@ class LatencyMonitor:
     (none) — all state is accumulated via :meth:`record`.
     """
 
+    __slots__ = ("_durations", "_all")
+
     def __init__(self) -> None:
         # endpoint -> list of durations in ms
         self._durations: dict[str, list[float]] = {}

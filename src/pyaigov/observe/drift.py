@@ -127,14 +127,26 @@ class DriftResult:
 class DriftDetector:
     """Detects distributional drift between a reference and current dataset.
 
+    Parameters
+    ----------
+    psi_threshold:
+        PSI value above which drift is flagged (default 0.2).
+    ks_alpha:
+        KS test significance level (default 0.05).
+
     Usage::
 
         detector = DriftDetector()
         result = detector.detect(reference_array, current_array, method="ks")
     """
 
-    _PSI_THRESHOLD = 0.2
-    _KS_ALPHA = 0.05
+    def __init__(
+        self,
+        psi_threshold: float = 0.2,
+        ks_alpha: float = 0.05,
+    ) -> None:
+        self._PSI_THRESHOLD = psi_threshold
+        self._KS_ALPHA = ks_alpha
 
     def detect(
         self,

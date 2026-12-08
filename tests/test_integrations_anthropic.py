@@ -18,7 +18,7 @@ def _purge_anthropic_integration() -> None:
 
 
 def _inject_fake_anthropic(monkeypatch) -> None:
-    fake_anthropic = MagicMock()
+    fake_anthropic = MagicMock(spec=["Anthropic"])
     monkeypatch.setitem(sys.modules, "anthropic", fake_anthropic)
     _purge_anthropic_integration()
 

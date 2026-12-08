@@ -114,6 +114,9 @@ class GovernedOpenAI:
         )
         self.chat = _GovernedChat(chat=client.chat, completions=governed_completions)
 
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(config=governed)"
+
     def __getattr__(self, name: str) -> Any:
         return getattr(self._client, name)
 

@@ -17,9 +17,14 @@ from dataclasses import dataclass
 from pyaigov.exceptions import ConfigError
 
 
-@dataclass
+@dataclass(frozen=True)
 class GovernanceConfig:
-    """Runtime configuration for pyaigov."""
+    """Runtime configuration for pyaigov.
+
+    This is a frozen dataclass — instances are immutable after creation.
+    Use ``dataclasses.replace(config, strict_mode=True)`` to derive a
+    modified copy.
+    """
 
     strict_mode: bool = False
     default_threshold: float = 0.8

@@ -105,3 +105,8 @@ def test_audit_entry_has_chain_hash(tmp_path):
 def test_audit_empty_trail_integrity(tmp_path):
     trail = AuditTrail(storage=f"sqlite:///{tmp_path}/audit.db")
     assert trail.verify_integrity() is True
+
+
+def test_audit_trail_invalid_uri():
+    with pytest.raises(ValueError, match="sqlite"):
+        AuditTrail("postgres://invalid")

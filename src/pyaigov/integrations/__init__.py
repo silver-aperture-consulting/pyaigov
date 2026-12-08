@@ -15,6 +15,9 @@ Available submodules
 - ``pyaigov.integrations.sklearn``     — fairness audit for sklearn classifiers
 """
 
+# __all__ lists submodule *names* (not symbols) so that
+# ``from pyaigov.integrations import openai`` works while keeping
+# lazy-import semantics — no submodule is eagerly loaded.
 __all__ = [
     "langchain",
     "openai",

@@ -14,6 +14,9 @@ from typing import Any
 class ModelCard:
     """A structured model card for AI governance and transparency.
 
+    Not frozen: users build model cards incrementally by setting fields
+    after construction (e.g., ``card.fairness_results = report``).
+
     Attributes
     ----------
     name:
@@ -27,7 +30,10 @@ class ModelCard:
     limitations:
         Known limitations of the model.
     fairness_results:
-        Optional fairness evaluation result (any object with to_markdown()/to_dict()).
+        Optional fairness evaluation result.  Duck-typed: any object with
+        ``to_markdown() -> str`` and ``to_dict() -> dict`` methods works
+        (e.g., ``FairnessReport``).  Falls back to ``str()`` if the
+        protocol is not satisfied.
     intended_use:
         Description of intended use cases.
     out_of_scope:

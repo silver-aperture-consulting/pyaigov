@@ -20,7 +20,7 @@ def _purge_sklearn_integration() -> None:
 
 def _inject_fake_sklearn(monkeypatch) -> None:
     """Inject a fake sklearn module so tests can run without the real package."""
-    fake_sklearn = MagicMock()
+    fake_sklearn = MagicMock(spec=["metrics"])
     monkeypatch.setitem(sys.modules, "sklearn", fake_sklearn)
     # Also inject sklearn.metrics.accuracy_score
     fake_metrics = MagicMock()
