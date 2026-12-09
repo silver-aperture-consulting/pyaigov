@@ -19,9 +19,10 @@ else:
     class StrEnum(str, Enum):
         """Backport of StrEnum for Python < 3.11."""
 
-__all__ = ["MetricResult", "StrEnum"]
-
         pass
+
+
+__all__ = ["MetricResult", "StrEnum"]
 
 
 class Severity(StrEnum):
