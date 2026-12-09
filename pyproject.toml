@@ -62,11 +62,10 @@ all = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/Silver-Aperture/pyaigov"
-"Documentation" = "https://silver-aperture.github.io/pyaigov/"
-"Repository" = "https://github.com/Silver-Aperture/pyaigov"
-"Issues" = "https://github.com/Silver-Aperture/pyaigov/issues"
-"Changelog" = "https://github.com/Silver-Aperture/pyaigov/blob/main/CHANGELOG.md"
+"Homepage" = "https://github.com/silver-aperture-consulting/pyaigov"
+"Repository" = "https://github.com/silver-aperture-consulting/pyaigov"
+"Issues" = "https://github.com/silver-aperture-consulting/pyaigov/issues"
+"Changelog" = "https://github.com/silver-aperture-consulting/pyaigov/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pyaigov"]
