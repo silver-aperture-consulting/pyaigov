@@ -7,7 +7,7 @@ Thank you for your interest in contributing! This guide covers everything you ne
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Silver-Aperture/pyaigov.git
+git clone https://github.com/silver-aperture-consulting/pyaigov.git
 cd pyaigov
 ```
 
@@ -108,6 +108,9 @@ pyaigov/
 │   ├── eval/             # Evaluation metrics and suites
 │   ├── comply/           # Compliance frameworks and documentation
 │   ├── observe/          # Observability tools
+│   ├── validators/       # Composable input/output validation chains
+│   ├── redteam/          # Automated adversarial red-teaming
+│   ├── attribution/      # Source attribution and citation verification
 │   └── integrations/     # Framework integrations
 ├── tests/                # pytest tests (mirrors src/ structure)
 ├── examples/             # Runnable example scripts

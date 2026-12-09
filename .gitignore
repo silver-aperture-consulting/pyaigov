@@ -18,6 +18,7 @@ env/
 # pytest
 .pytest_cache/
 .coverage
+coverage.xml
 htmlcov/
 
 # mypy
@@ -40,6 +41,9 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# uv
+uv.lock
 
 # superpowers scratch
 .superpowers/

@@ -82,4 +82,4 @@ Initial release of `pyaigov`.
 
 ---
 
-[0.1.0]: https://github.com/Silver-Aperture/pyaigov/releases/tag/v0.1.0
+[0.1.0]: https://github.com/silver-aperture-consulting/pyaigov/releases/tag/v0.1.0

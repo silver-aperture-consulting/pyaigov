@@ -1,9 +1,9 @@
 site_name: pyaigov
 site_description: Production-grade AI governance for Python
-site_author: Silver Aperture
-site_url: https://silver-aperture.github.io/pyaigov/
-repo_url: https://github.com/Silver-Aperture/pyaigov
-repo_name: Silver-Aperture/pyaigov
+site_author: Silver Aperture Consulting
+site_url: https://silver-aperture-consulting.github.io/pyaigov/
+repo_url: https://github.com/silver-aperture-consulting/pyaigov
+repo_name: silver-aperture-consulting/pyaigov
 edit_uri: edit/main/docs/
 
 theme:
@@ -65,6 +65,6 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/Silver-Aperture/pyaigov
+      link: https://github.com/silver-aperture-consulting/pyaigov
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/pyaigov/

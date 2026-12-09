@@ -1,10 +1,10 @@
 # pyaigov
 
 [![PyPI version](https://img.shields.io/pypi/v/pyaigov.svg)](https://pypi.org/project/pyaigov/)
-[![Tests](https://img.shields.io/github/actions/workflow/status/Silver-Aperture/pyaigov/ci.yml?branch=main&label=tests)](https://github.com/Silver-Aperture/pyaigov/actions)
+[![Tests](https://img.shields.io/github/actions/workflow/status/silver-aperture-consulting/pyaigov/ci.yml?branch=main&label=tests)](https://github.com/silver-aperture-consulting/pyaigov/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Coverage](https://img.shields.io/codecov/c/github/Silver-Aperture/pyaigov)](https://codecov.io/gh/Silver-Aperture/pyaigov)
+[![Coverage](https://img.shields.io/codecov/c/github/silver-aperture-consulting/pyaigov)](https://codecov.io/gh/silver-aperture-consulting/pyaigov)
 
 **Production-grade AI governance for Python.**
 
@@ -69,6 +69,9 @@ card.save("model_card.md")
 | `pyaigov.eval` | Text-quality metrics, RAG evaluation, benchmark harness | `rouge_score`, `bleu_score`, `f1_score`, `RagEvaluator`, `EvalSuite` |
 | `pyaigov.comply` | NIST AI RMF, EU AI Act, ISO 42001 assessment; model cards, data sheets, audit trail | `NistAiRmf`, `EuAiAct`, `Iso42001`, `ModelCard`, `DataSheet`, `AuditTrail` |
 | `pyaigov.observe` | Cost tracking, latency monitoring, distributional drift, anomaly detection | `CostTracker`, `LatencyMonitor`, `DriftDetector`, `AnomalyDetector` |
+| `pyaigov.validators` | Composable input/output validation chains | `StructuralValidator`, `ContentValidator`, `SafetyValidator`, `ValidationChain`, `ValidatorRegistry` |
+| `pyaigov.redteam` | Automated adversarial red-teaming for LLMs | `RedTeamRunner`, `ProbeLibrary`, `RedTeamReport`, custom probe authoring |
+| `pyaigov.attribution` | Source attribution and citation verification | `SourceVerifier`, `ChunkMatcher`, `AttributionReport` |
 | `pyaigov.integrations` | Drop-in wrappers for popular ML frameworks | `GovernanceCallback` (LangChain), OpenAI, Anthropic, HuggingFace, sklearn |
 
 ---
@@ -156,7 +159,7 @@ python examples/prompt_safety.py
 
 ## Documentation
 
-Full documentation is available at [https://silver-aperture.github.io/pyaigov/](https://silver-aperture.github.io/pyaigov/) (built with MkDocs Material).
+Full documentation is available at [https://silver-aperture-consulting.github.io/pyaigov/](https://silver-aperture-consulting.github.io/pyaigov/) (built with MkDocs Material).
 
 Build locally:
 
