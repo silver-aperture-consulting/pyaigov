@@ -65,9 +65,7 @@ class JsonSchemaValidator:
         )
 
 
-def _check_schema(
-    data: Any, schema: dict[str, Any], path: str
-) -> list[str]:
+def _check_schema(data: Any, schema: dict[str, Any], path: str) -> list[str]:
     """Recursively validate *data* against *schema*. Returns error strings."""
     errors: list[str] = []
 

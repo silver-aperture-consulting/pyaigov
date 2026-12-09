@@ -41,6 +41,7 @@ def _make_tracker_with_costs(daily_costs: list[float]) -> CostTracker:
         new_ts = base_time + timedelta(days=day_idx)
         # Create new entry with correct timestamp
         from pyaigov.observe.cost_tracker import CostEntry
+
         tracker._entries[idx] = CostEntry(
             model=old_entry.model,
             provider=old_entry.provider,
@@ -57,6 +58,7 @@ def _make_tracker_with_costs(daily_costs: list[float]) -> CostTracker:
 # ===================================================================
 # CostProjection dataclass
 # ===================================================================
+
 
 class TestCostProjection:
     def test_to_dict(self) -> None:
@@ -90,6 +92,7 @@ class TestCostProjection:
 # CostAnomaly dataclass
 # ===================================================================
 
+
 class TestCostAnomaly:
     def test_to_dict(self) -> None:
         a = CostAnomaly(
@@ -107,6 +110,7 @@ class TestCostAnomaly:
 # ===================================================================
 # BudgetAlert dataclass
 # ===================================================================
+
 
 class TestBudgetAlert:
     def test_to_dict(self) -> None:
@@ -143,6 +147,7 @@ class TestBudgetAlert:
 # ===================================================================
 # Projection accuracy
 # ===================================================================
+
 
 class TestProjectionAccuracy:
     def test_constant_cost_stable_trend(self) -> None:
@@ -191,6 +196,7 @@ class TestProjectionAccuracy:
 # Anomaly detection
 # ===================================================================
 
+
 class TestAnomalyDetection:
     def test_spike_detected(self) -> None:
         # Smooth data with a spike on day 5
@@ -227,6 +233,7 @@ class TestAnomalyDetection:
 # Budget alerts
 # ===================================================================
 
+
 class TestBudgetAlerts:
     def test_under_budget_returns_none(self) -> None:
         tracker = _make_tracker_with_costs([1.0] * 10)
@@ -254,6 +261,7 @@ class TestBudgetAlerts:
 # ===================================================================
 # Edge cases
 # ===================================================================
+
 
 class TestEdgeCases:
     def test_no_history_raises(self) -> None:

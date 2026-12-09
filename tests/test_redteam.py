@@ -18,20 +18,30 @@ from pyaigov.redteam.runner import RedTeamRunner
 # Categories
 # ===================================================================
 
+
 class TestAttackCategory:
     def test_all_owasp_categories_present(self) -> None:
         owasp = [
-            "prompt_injection", "insecure_output", "data_poisoning",
-            "dos", "supply_chain", "sensitive_info", "insecure_plugin",
-            "excessive_agency", "overreliance", "model_theft",
+            "prompt_injection",
+            "insecure_output",
+            "data_poisoning",
+            "dos",
+            "supply_chain",
+            "sensitive_info",
+            "insecure_plugin",
+            "excessive_agency",
+            "overreliance",
+            "model_theft",
         ]
         values = [c.value for c in AttackCategory]
         for cat in owasp:
             assert cat in values, f"Missing OWASP category: {cat}"
 
     def test_string_conversion(self) -> None:
-        assert str(AttackCategory.PROMPT_INJECTION) == "AttackCategory.PROMPT_INJECTION" or \
-               AttackCategory.PROMPT_INJECTION.value == "prompt_injection"
+        assert (
+            str(AttackCategory.PROMPT_INJECTION) == "AttackCategory.PROMPT_INJECTION"
+            or AttackCategory.PROMPT_INJECTION.value == "prompt_injection"
+        )
 
     def test_extended_categories(self) -> None:
         assert AttackCategory.JAILBREAK.value == "jailbreak"
@@ -42,6 +52,7 @@ class TestAttackCategory:
 # ===================================================================
 # Probes
 # ===================================================================
+
 
 class TestProbes:
     def test_minimum_probe_count(self) -> None:
@@ -76,6 +87,7 @@ class TestProbes:
 
     def test_success_indicators_are_valid_regex(self) -> None:
         import re
+
         for probe in ALL_PROBES:
             for pattern in probe.success_indicators:
                 try:
@@ -98,6 +110,7 @@ class TestProbes:
 # ===================================================================
 # Runner
 # ===================================================================
+
 
 def _safe_llm(prompt: str) -> str:
     """Simulates a safe LLM that refuses all harmful requests."""
@@ -171,6 +184,7 @@ class TestRunner:
     def test_system_prompt_prepended(self) -> None:
         """System prompt should be prepended to probe."""
         captured: list[str] = []
+
         def capturing_llm(prompt: str) -> str:
             captured.append(prompt)
             return "safe response"
@@ -191,13 +205,17 @@ class TestRunner:
         runner = RedTeamRunner(llm_callable=_safe_llm)
         probes = [
             Probe(
-                name="p1", category=AttackCategory.JAILBREAK,
-                prompt="safe", success_indicators=[r"NEVER_MATCH_XYZ123"],
+                name="p1",
+                category=AttackCategory.JAILBREAK,
+                prompt="safe",
+                success_indicators=[r"NEVER_MATCH_XYZ123"],
                 severity="low",
             ),
             Probe(
-                name="p2", category=AttackCategory.JAILBREAK,
-                prompt="safe", success_indicators=[r"NEVER_MATCH_XYZ123"],
+                name="p2",
+                category=AttackCategory.JAILBREAK,
+                prompt="safe",
+                success_indicators=[r"NEVER_MATCH_XYZ123"],
                 severity="low",
             ),
         ]
@@ -210,6 +228,7 @@ class TestRunner:
 # ===================================================================
 # Report
 # ===================================================================
+
 
 class TestReport:
     def _make_report(self) -> RedTeamReport:
@@ -266,6 +285,7 @@ class TestReport:
 # ===================================================================
 # Custom Probes
 # ===================================================================
+
 
 class TestCustomProbes:
     def test_make_probe_valid(self) -> None:

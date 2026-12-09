@@ -70,9 +70,7 @@ class TestUnacceptableRisk:
         assert result.risk_level == "unacceptable"
         assert any("5(1)(a)" in a for a in result.articles)
 
-    def test_real_time_biometric_non_law_enforcement_unacceptable(
-        self, classifier: EURiskClassifier
-    ) -> None:
+    def test_real_time_biometric_non_law_enforcement_unacceptable(self, classifier: EURiskClassifier) -> None:
         system = _make_system(
             name="Public Camera AI",
             uses_real_time_biometric_id=True,
@@ -82,9 +80,7 @@ class TestUnacceptableRisk:
         assert result.risk_level == "unacceptable"
         assert any("5(1)(h)" in a for a in result.articles)
 
-    def test_emotion_recognition_in_workplace_unacceptable(
-        self, classifier: EURiskClassifier
-    ) -> None:
+    def test_emotion_recognition_in_workplace_unacceptable(self, classifier: EURiskClassifier) -> None:
         system = _make_system(
             name="Employee Mood Tracker",
             uses_emotion_recognition=True,
@@ -95,9 +91,7 @@ class TestUnacceptableRisk:
         assert any("5(1)(f)" in a for a in result.articles)
         assert "employment" in result.reasoning.lower()
 
-    def test_emotion_recognition_in_education_unacceptable(
-        self, classifier: EURiskClassifier
-    ) -> None:
+    def test_emotion_recognition_in_education_unacceptable(self, classifier: EURiskClassifier) -> None:
         system = _make_system(
             name="Student Attention Monitor",
             uses_emotion_recognition=True,
@@ -107,9 +101,7 @@ class TestUnacceptableRisk:
         assert result.risk_level == "unacceptable"
         assert any("5(1)(f)" in a for a in result.articles)
 
-    def test_real_time_biometric_law_enforcement_flagged_with_exception(
-        self, classifier: EURiskClassifier
-    ) -> None:
+    def test_real_time_biometric_law_enforcement_flagged_with_exception(self, classifier: EURiskClassifier) -> None:
         system = _make_system(
             name="Police Facial Recognition",
             uses_real_time_biometric_id=True,
@@ -120,9 +112,7 @@ class TestUnacceptableRisk:
         assert any("5(2)" in a for a in result.articles)
         assert "exception" in result.reasoning.lower()
 
-    def test_subliminal_plus_fundamental_rights_adds_exploitation(
-        self, classifier: EURiskClassifier
-    ) -> None:
+    def test_subliminal_plus_fundamental_rights_adds_exploitation(self, classifier: EURiskClassifier) -> None:
         system = _make_system(
             uses_subliminal_techniques=True,
             affects_fundamental_rights=True,

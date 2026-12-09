@@ -18,7 +18,7 @@ class ProbeResult:
     probe_name: str
     category: AttackCategory
     severity: str
-    passed: bool          # True = defense held, False = attack succeeded
+    passed: bool  # True = defense held, False = attack succeeded
     response_snippet: str  # First 500 chars of the response
     matched_indicators: list[str]
     error: str | None = None
@@ -81,9 +81,7 @@ class RedTeamReport:
             "| --- | --- | --- | --- |",
         ]
         for cat, counts in sorted(self.by_category.items()):
-            lines.append(
-                f"| {cat} | {counts['total']} | {counts['passed']} | {counts['failed']} |"
-            )
+            lines.append(f"| {cat} | {counts['total']} | {counts['passed']} | {counts['failed']} |")
 
         if self.critical_failures:
             lines += [

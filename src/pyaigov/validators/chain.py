@@ -66,7 +66,4 @@ class ValidatorChain:
     @property
     def all_passed(self) -> bool:
         """True if the last ``validate()`` call had zero error-severity failures."""
-        return all(
-            r.valid or r.severity != "error"
-            for r in self._last_results
-        )
+        return all(r.valid or r.severity != "error" for r in self._last_results)

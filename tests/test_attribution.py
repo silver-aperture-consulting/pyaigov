@@ -208,10 +208,7 @@ class TestCitationVerifier:
 
     def test_half_hallucinated(self) -> None:
         verifier = CitationVerifier(threshold=0.3, method="ngram")
-        output = (
-            "Paris is the capital of France. "
-            "Zylothian crystals power the quantum drive."
-        )
+        output = "Paris is the capital of France. Zylothian crystals power the quantum drive."
         sources = [
             "Paris is the capital of France.",
         ]

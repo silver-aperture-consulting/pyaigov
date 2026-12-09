@@ -36,10 +36,7 @@ except ImportError:
 
 def _require_sklearn() -> None:
     if not _HAS_SKLEARN:
-        msg = (
-            "scikit-learn is required for from_sklearn(). "
-            "Install it with: pip install 'pyaigov[sklearn]'"
-        )
+        msg = "scikit-learn is required for from_sklearn(). Install it with: pip install 'pyaigov[sklearn]'"
         raise ImportError(msg)
 
 
@@ -203,25 +200,16 @@ class ModelCardGenerator:
         if is_clf:
             metrics["accuracy"] = float(accuracy_score(y_test, y_pred))
             # Use weighted average for multiclass
-            metrics["precision"] = float(
-                precision_score(y_test, y_pred, average="weighted", zero_division=0)
-            )
-            metrics["recall"] = float(
-                recall_score(y_test, y_pred, average="weighted", zero_division=0)
-            )
-            metrics["f1"] = float(
-                f1_score(y_test, y_pred, average="weighted", zero_division=0)
-            )
+            metrics["precision"] = float(precision_score(y_test, y_pred, average="weighted", zero_division=0))
+            metrics["recall"] = float(recall_score(y_test, y_pred, average="weighted", zero_division=0))
+            metrics["f1"] = float(f1_score(y_test, y_pred, average="weighted", zero_division=0))
         else:
             metrics["mse"] = float(mean_squared_error(y_test, y_pred))
             metrics["mae"] = float(mean_absolute_error(y_test, y_pred))
             metrics["r2"] = float(r2_score(y_test, y_pred))
 
         # Build training data description
-        training_data_desc = (
-            f"Training set size: {train_len} samples. "
-            f"Test set size: {test_len} samples."
-        )
+        training_data_desc = f"Training set size: {train_len} samples. Test set size: {test_len} samples."
         if feature_names:
             training_data_desc += f" Features: {', '.join(feature_names[:20])}"
             if len(feature_names) > 20:
@@ -230,10 +218,7 @@ class ModelCardGenerator:
 
         # Build description
         task_type = "classification" if is_clf else "regression"
-        model_desc = description or (
-            f"{class_name} model for {task_type}. "
-            f"Hyperparameters: {params}."
-        )
+        model_desc = description or (f"{class_name} model for {task_type}. Hyperparameters: {params}.")
 
         limitation_list: list[str] = []
         if limitations:

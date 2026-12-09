@@ -37,6 +37,7 @@ from pyaigov.validators.structural import (
 # ValidationResult (base)
 # ===================================================================
 
+
 class TestValidationResult:
     def test_creation_pass(self) -> None:
         r = ValidationResult(valid=True, validator_name="test", message="OK")
@@ -47,8 +48,11 @@ class TestValidationResult:
 
     def test_creation_fail_with_details(self) -> None:
         r = ValidationResult(
-            valid=False, validator_name="v", message="bad",
-            details={"key": "val"}, severity="warning",
+            valid=False,
+            validator_name="v",
+            message="bad",
+            details={"key": "val"},
+            severity="warning",
         )
         assert r.valid is False
         assert r.details == {"key": "val"}
@@ -76,6 +80,7 @@ class TestValidationResult:
 # ===================================================================
 # JsonSchemaValidator (structural)
 # ===================================================================
+
 
 class TestJsonSchemaValidator:
     def test_valid_json_matches_schema(self) -> None:
@@ -155,6 +160,7 @@ class TestJsonSchemaValidator:
 # RequiredFieldsValidator (structural)
 # ===================================================================
 
+
 class TestRequiredFieldsValidator:
     def test_all_fields_present(self) -> None:
         v = RequiredFieldsValidator(fields=["name", "age"])
@@ -187,6 +193,7 @@ class TestRequiredFieldsValidator:
 # LengthValidator (structural)
 # ===================================================================
 
+
 class TestLengthValidator:
     def test_within_limits(self) -> None:
         v = LengthValidator(min_chars=5, max_chars=100)
@@ -218,6 +225,7 @@ class TestLengthValidator:
 # FormatValidator (structural)
 # ===================================================================
 
+
 class TestFormatValidator:
     def test_regex_match(self) -> None:
         v = FormatValidator(pattern=r"\d{3}-\d{4}")
@@ -236,6 +244,7 @@ class TestFormatValidator:
 # ===================================================================
 # TopicBoundaryValidator (content)
 # ===================================================================
+
 
 class TestTopicBoundaryValidator:
     def test_on_topic(self) -> None:
@@ -257,6 +266,7 @@ class TestTopicBoundaryValidator:
 # ===================================================================
 # RefusalDetector (content)
 # ===================================================================
+
 
 class TestRefusalDetector:
     def test_detects_refusal(self) -> None:
@@ -290,6 +300,7 @@ class TestRefusalDetector:
 # LanguageValidator (content)
 # ===================================================================
 
+
 class TestLanguageValidator:
     def test_english_allowed(self) -> None:
         v = LanguageValidator(allowed_languages=["en"])
@@ -316,6 +327,7 @@ class TestLanguageValidator:
 # ToxicityThresholdValidator (safety)
 # ===================================================================
 
+
 class TestToxicityThresholdValidator:
     def test_safe_content(self) -> None:
         v = ToxicityThresholdValidator(threshold=0.4)
@@ -331,6 +343,7 @@ class TestToxicityThresholdValidator:
 # ===================================================================
 # OutputPIIValidator (safety)
 # ===================================================================
+
 
 class TestOutputPIIValidator:
     def test_no_pii(self) -> None:
@@ -349,6 +362,7 @@ class TestOutputPIIValidator:
 # HarmfulContentValidator (safety)
 # ===================================================================
 
+
 class TestHarmfulContentValidator:
     def test_safe_content(self) -> None:
         v = HarmfulContentValidator()
@@ -361,9 +375,7 @@ class TestHarmfulContentValidator:
         assert r.valid is False
 
     def test_custom_patterns(self) -> None:
-        v = HarmfulContentValidator(
-            custom_patterns={"custom_bad": [r"(?i)forbidden\s+word"]}
-        )
+        v = HarmfulContentValidator(custom_patterns={"custom_bad": [r"(?i)forbidden\s+word"]})
         r = v.validate(None, "This text has the forbidden word in it.")
         assert r.valid is False
 
@@ -371,6 +383,7 @@ class TestHarmfulContentValidator:
 # ===================================================================
 # ValidatorChain
 # ===================================================================
+
 
 class TestValidatorChain:
     def test_fail_fast(self) -> None:
@@ -416,6 +429,7 @@ class TestValidatorChain:
 # Registry
 # ===================================================================
 
+
 class TestRegistry:
     def test_load_from_dict(self) -> None:
         config: dict[str, Any] = {
@@ -439,8 +453,11 @@ class TestRegistry:
     def test_register_custom(self) -> None:
         class MyValidator:
             name: str = "custom_v"
+
             def validate(
-                self, input_text: str | None, output_text: str,
+                self,
+                input_text: str | None,
+                output_text: str,
                 context: dict[str, Any] | None = None,
             ) -> ValidationResult:
                 return ValidationResult(valid=True, validator_name=self.name, message="ok")
@@ -457,6 +474,7 @@ class TestRegistry:
 
     def test_load_yaml_missing_pyyaml(self) -> None:
         from pyaigov.validators.registry import load_validators_from_yaml
+
         with patch.dict("sys.modules", {"yaml": None}), pytest.raises(ImportError, match="PyYAML"):
             load_validators_from_yaml("fake.yaml")
 
@@ -477,6 +495,7 @@ class TestRegistry:
 # ===================================================================
 # Edge cases
 # ===================================================================
+
 
 class TestEdgeCases:
     def test_empty_output_string(self) -> None:

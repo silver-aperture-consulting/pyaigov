@@ -108,7 +108,4 @@ def load_probes_from_yaml(path: str) -> list[Probe]:
     with open(path) as f:
         config = yaml.safe_load(f)
 
-    return [
-        make_probe(**entry)
-        for entry in config.get("probes", [])
-    ]
+    return [make_probe(**entry) for entry in config.get("probes", [])]

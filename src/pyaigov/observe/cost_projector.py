@@ -54,7 +54,7 @@ class CostProjection:
 class CostAnomaly:
     """A detected cost anomaly."""
 
-    date: str              # ISO date string
+    date: str  # ISO date string
     actual_cost: float
     expected_cost: float
     deviation_sigma: float  # how many std devs from expected
@@ -71,7 +71,7 @@ class BudgetAlert:
 
     projected_spend: float
     budget: float
-    overage_pct: float           # (projected - budget) / budget * 100
+    overage_pct: float  # (projected - budget) / budget * 100
     days_until_exceeded: int | None  # None if already exceeded
 
     def to_dict(self) -> dict[str, Any]:
@@ -136,9 +136,7 @@ class CostProjector:
             msg = f"Minimum {minimum} days of history required, got {len(costs)}."
             raise ValueError(msg)
 
-    def _fit_linear(
-        self, costs: np.ndarray
-    ) -> tuple[float, float, float]:
+    def _fit_linear(self, costs: np.ndarray) -> tuple[float, float, float]:
         """Fit linear trend: y = slope * x + intercept.
 
         Returns
@@ -154,13 +152,11 @@ class CostProjector:
         predicted = slope * x + intercept
         residuals = costs - predicted
         n = len(costs)
-        residual_std = float(np.sqrt(np.sum(residuals ** 2) / max(n - 2, 1)))
+        residual_std = float(np.sqrt(np.sum(residuals**2) / max(n - 2, 1)))
 
         return float(slope), float(intercept), residual_std
 
-    def _classify_trend(
-        self, slope: float, mean_cost: float
-    ) -> Literal["increasing", "stable", "decreasing"]:
+    def _classify_trend(self, slope: float, mean_cost: float) -> Literal["increasing", "stable", "decreasing"]:
         """Classify trend based on slope relative to mean."""
         if mean_cost == 0.0:
             return "stable"

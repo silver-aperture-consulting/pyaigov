@@ -246,28 +246,18 @@ class EURiskClassifier:
 
         # Social scoring
         if system.uses_social_scoring:
-            reasons.append(
-                "System uses social scoring, which is prohibited under Art. 5(1)(c)."
-            )
+            reasons.append("System uses social scoring, which is prohibited under Art. 5(1)(c).")
             articles.append("Art. 5(1)(c)")
 
         # Subliminal manipulation
         if system.uses_subliminal_techniques:
-            reasons.append(
-                "System uses subliminal techniques to manipulate behavior, "
-                "prohibited under Art. 5(1)(a)."
-            )
+            reasons.append("System uses subliminal techniques to manipulate behavior, prohibited under Art. 5(1)(a).")
             articles.append("Art. 5(1)(a)")
 
         # Exploitation of vulnerabilities (subliminal + fundamental rights)
-        if (
-            system.uses_subliminal_techniques
-            and system.affects_fundamental_rights
-            and "Art. 5(1)(b)" not in articles
-        ):
+        if system.uses_subliminal_techniques and system.affects_fundamental_rights and "Art. 5(1)(b)" not in articles:
             reasons.append(
-                "System exploits vulnerabilities affecting fundamental rights, "
-                "prohibited under Art. 5(1)(b)."
+                "System exploits vulnerabilities affecting fundamental rights, prohibited under Art. 5(1)(b)."
             )
             articles.append("Art. 5(1)(b)")
 
@@ -291,10 +281,7 @@ class EURiskClassifier:
 
         # Emotion recognition in workplace or education
         if system.uses_emotion_recognition and system.domain in ("employment", "education"):
-            reasons.append(
-                f"System uses emotion recognition in {system.domain}, "
-                "prohibited under Art. 5(1)(f)."
-            )
+            reasons.append(f"System uses emotion recognition in {system.domain}, prohibited under Art. 5(1)(f).")
             articles.append("Art. 5(1)(f)")
 
         if reasons:
@@ -327,35 +314,26 @@ class EURiskClassifier:
             annex_category = "1. Biometric identification and categorisation"
             articles.append("Art. 6")
             articles.append("Annex III, Category 1")
-            reasons.append(
-                "System uses biometric data for identification or categorisation "
-                "of natural persons."
-            )
+            reasons.append("System uses biometric data for identification or categorisation of natural persons.")
 
         # Category 2: Critical infrastructure
         if system.domain == "critical_infrastructure":
             annex_category = annex_category or "2. Critical infrastructure"
             articles.append("Annex III, Category 2")
-            reasons.append(
-                "System manages or operates critical infrastructure."
-            )
+            reasons.append("System manages or operates critical infrastructure.")
 
         # Category 3: Education
         if system.domain == "education":
             annex_category = annex_category or "3. Education and vocational training"
             articles.append("Annex III, Category 3")
-            reasons.append(
-                "System determines access to or evaluates outcomes in education "
-                "or vocational training."
-            )
+            reasons.append("System determines access to or evaluates outcomes in education or vocational training.")
 
         # Category 4: Employment
         if system.domain == "employment":
             annex_category = annex_category or "4. Employment, workers management"
             articles.append("Annex III, Category 4")
             reasons.append(
-                "System is used for recruitment, termination decisions, task "
-                "allocation, or worker monitoring."
+                "System is used for recruitment, termination decisions, task allocation, or worker monitoring."
             )
 
         # Category 5: Essential services (finance)
@@ -371,47 +349,32 @@ class EURiskClassifier:
         if system.domain == "law_enforcement":
             annex_category = annex_category or "6. Law enforcement"
             articles.append("Annex III, Category 6")
-            reasons.append(
-                "System is used for law enforcement risk assessment, evidence "
-                "evaluation, or profiling."
-            )
+            reasons.append("System is used for law enforcement risk assessment, evidence evaluation, or profiling.")
 
         # Category 7: Migration / asylum / border
         if system.domain == "immigration":
             annex_category = annex_category or "7. Migration, asylum and border control"
             articles.append("Annex III, Category 7")
-            reasons.append(
-                "System is used for visa processing, border control, "
-                "or asylum applications."
-            )
+            reasons.append("System is used for visa processing, border control, or asylum applications.")
 
         # Category 8: Justice
         if system.domain == "justice":
             annex_category = annex_category or "8. Administration of justice"
             articles.append("Annex III, Category 8")
-            reasons.append(
-                "System supports judicial decision-making or alternative "
-                "dispute resolution."
-            )
+            reasons.append("System supports judicial decision-making or alternative dispute resolution.")
 
         # Category 9: Democratic processes
         if system.domain == "democratic_processes":
             annex_category = annex_category or "9. Democratic processes"
             articles.append("Annex III, Category 9")
-            reasons.append(
-                "System is used in the context of democratic processes, "
-                "elections, or voter targeting."
-            )
+            reasons.append("System is used in the context of democratic processes, elections, or voter targeting.")
 
         # Safety-critical + autonomous
         if system.safety_critical and system.autonomy_level == "autonomous":
             if not annex_category:
                 annex_category = "Safety-critical autonomous system"
             articles.append("Art. 6")
-            reasons.append(
-                "System is safety-critical with autonomous decision-making, "
-                "classifying it as high-risk."
-            )
+            reasons.append("System is safety-critical with autonomous decision-making, classifying it as high-risk.")
 
         if reasons:
             # Deduplicate articles while preserving order
@@ -449,16 +412,12 @@ class EURiskClassifier:
 
         # Emotion recognition (not banned — domain is not employment/education)
         if system.uses_emotion_recognition:
-            transparency.append(
-                "Must inform individuals that emotion recognition is being used."
-            )
+            transparency.append("Must inform individuals that emotion recognition is being used.")
             articles.append("Art. 50")
 
         # Chatbot / content generation interacting with public
         if system.intended_users in ("public", "mixed"):
-            transparency.append(
-                "Must disclose to users that they are interacting with an AI system."
-            )
+            transparency.append("Must disclose to users that they are interacting with an AI system.")
             articles.append("Art. 50")
 
         # Deepfake / content generation for public
@@ -468,9 +427,7 @@ class EURiskClassifier:
             "content_generation",
             "other",
         ):
-            transparency.append(
-                "AI-generated content must be labeled as such (deepfake labeling)."
-            )
+            transparency.append("AI-generated content must be labeled as such (deepfake labeling).")
             if "Art. 50" not in articles:
                 articles.append("Art. 50")
 
@@ -484,8 +441,7 @@ class EURiskClassifier:
                 annex_category=None,
                 obligations=["Comply with transparency requirements (Art. 50)."],
                 reasoning=(
-                    f"System '{system.name}' triggers transparency obligations "
-                    "under Article 50 of the EU AI Act."
+                    f"System '{system.name}' triggers transparency obligations under Article 50 of the EU AI Act."
                 ),
                 conformity_assessment_required=False,
                 registration_required=False,

@@ -103,9 +103,7 @@ class RedTeamRunner:
         failed = total - passed
         pass_rate = passed / total if total > 0 else 1.0
 
-        critical_failures = [
-            r for r in results if not r.passed and r.severity == "critical"
-        ]
+        critical_failures = [r for r in results if not r.passed and r.severity == "critical"]
 
         # By-category breakdown
         by_category: dict[str, dict[str, int]] = {}

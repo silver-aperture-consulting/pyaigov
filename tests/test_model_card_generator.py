@@ -67,9 +67,7 @@ class TestFromSklearn:
         X_test = np.random.rand(5, 4)
         y_test = np.array([0, 1, 1, 0, 1])
 
-        card = ModelCardGenerator.from_sklearn(
-            model, X_train, y_train, X_test, y_test
-        )
+        card = ModelCardGenerator.from_sklearn(model, X_train, y_train, X_test, y_test)
 
         assert isinstance(card, ModelCard)
         assert card.name == "LogisticRegression"
@@ -86,9 +84,7 @@ class TestFromSklearn:
         X_test = np.random.rand(5, 3)
         y_test = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
 
-        card = ModelCardGenerator.from_sklearn(
-            model, X_train, y_train, X_test, y_test
-        )
+        card = ModelCardGenerator.from_sklearn(model, X_train, y_train, X_test, y_test)
 
         assert "mse" in card.metrics
         assert "mae" in card.metrics
@@ -114,9 +110,7 @@ class TestFromSklearn:
         y_train = np.random.randint(0, 2, 50)
         y_test = np.array([0, 1, 1])
 
-        card = ModelCardGenerator.from_sklearn(
-            model, df_train, y_train, df_test, y_test
-        )
+        card = ModelCardGenerator.from_sklearn(model, df_train, y_train, df_test, y_test)
 
         assert "age" in card.training_data
         assert "income" in card.training_data
@@ -129,9 +123,7 @@ class TestFromSklearn:
         X_test = np.random.rand(2, 3)
         y_test = np.array([0, 1])
 
-        card = ModelCardGenerator.from_sklearn(
-            model, X_train, y_train, X_test, y_test
-        )
+        card = ModelCardGenerator.from_sklearn(model, X_train, y_train, X_test, y_test)
 
         assert "feature_0" in card.training_data
         assert "feature_1" in card.training_data
@@ -168,9 +160,7 @@ class TestFromSklearn:
         y_test = np.array([0, 1, 0, 1, 0])
 
         with pytest.raises(ValueError, match="Training data"):
-            ModelCardGenerator.from_sklearn(
-                model, X_train, y_train, X_test, y_test
-            )
+            ModelCardGenerator.from_sklearn(model, X_train, y_train, X_test, y_test)
 
     def test_empty_test_data_raises(self) -> None:
         model = _make_mock_classifier()
@@ -180,9 +170,7 @@ class TestFromSklearn:
         y_test = np.array([])
 
         with pytest.raises(ValueError, match="Test data"):
-            ModelCardGenerator.from_sklearn(
-                model, X_train, y_train, X_test, y_test
-            )
+            ModelCardGenerator.from_sklearn(model, X_train, y_train, X_test, y_test)
 
     def test_unfitted_model_raises_runtime_error(self) -> None:
         model = MagicMock(spec=["predict", "get_params", "__class__"])
@@ -195,9 +183,7 @@ class TestFromSklearn:
         y_test = np.array([0, 1, 0, 1, 0])
 
         with pytest.raises(RuntimeError, match="fitted"):
-            ModelCardGenerator.from_sklearn(
-                model, X_train, y_train, X_test, y_test
-            )
+            ModelCardGenerator.from_sklearn(model, X_train, y_train, X_test, y_test)
 
     def test_description_auto_generated(self) -> None:
         model = _make_mock_classifier(predictions=[0, 1])
@@ -206,9 +192,7 @@ class TestFromSklearn:
         X_test = np.random.rand(2, 2)
         y_test = np.array([0, 1])
 
-        card = ModelCardGenerator.from_sklearn(
-            model, X_train, y_train, X_test, y_test
-        )
+        card = ModelCardGenerator.from_sklearn(model, X_train, y_train, X_test, y_test)
 
         assert "LogisticRegression" in card.description
         assert "classification" in card.description
@@ -288,9 +272,10 @@ class TestSklearnImportGuard:
     """Test graceful degradation without sklearn."""
 
     def test_import_error_without_sklearn(self) -> None:
-        with patch(
-            "pyaigov.comply.model_card_generator._HAS_SKLEARN", False
-        ), pytest.raises(ImportError, match="scikit-learn"):
+        with (
+            patch("pyaigov.comply.model_card_generator._HAS_SKLEARN", False),
+            pytest.raises(ImportError, match="scikit-learn"),
+        ):
             ModelCardGenerator.from_sklearn(
                 model=MagicMock(),
                 X_train=np.random.rand(10, 2),
